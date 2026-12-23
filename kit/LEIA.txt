@@ -22,7 +22,7 @@ Dentro de kit/
 
 Onde fica cada coisa
   curso.js    as 13 aulas principais, o guia e o desafio
-  bonus.js    as 8 aulas bônus, os exercícios de todas as aulas, o glossário e as trilhas
+  bonus.js    as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js     os documentos e códigos da biblioteca
   extras.js   leitor de documentos, geração de Excel e Word, exercícios e simuladores
 

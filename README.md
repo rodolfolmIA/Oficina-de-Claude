@@ -6,10 +6,15 @@ Curso interativo, em português do Brasil, para aprender a usar as ferramentas d
 
 ## O que tem aqui
 
-- **21 aulas:** 13 da trilha principal e 8 bônus (boas práticas, projetos de IA na empresa, Microsoft 365, Google Workspace, apps para Android e iPhone, financeiro, faturamento e estoque)
+- **21 aulas em 5 assuntos** (as 8 extras levam o selo Bônus):
+  - **Primeiros passos:** Conheça o Claude; Opus, Fable e esforço; Claude onde você está
+  - **Pedir e conferir:** Pedir bem; Usar com juízo; Boas práticas
+  - **Ferramentas do dia a dia:** Projetos e memória; Criar com artifacts; Conectores e pesquisa; Skills; Delegar tarefas inteiras
+  - **Sistemas e programação:** Claude Code (duas aulas); API, agentes e MCP; Microsoft 365; Google Workspace; Apps para Android e iPhone
+  - **Claude na empresa:** Projetos de IA na empresa; Financeiro; Faturamento; Estoque
 - **44 vídeos curtos**, com legenda, transcrição e perguntas no meio
 - **Exercícios com gabarito**, quizzes, um desafio final e simuladores
-- **Barra de progresso** em cada aula, com a trilha completa do assunto, e a tela “Meu progresso”
+- **Barra de progresso** em cada aula, com todas as aulas do assunto, e a tela “Meu progresso”
 - **Entrada por e-mail cadastrado** e painel do administrador, opcionais ([como ligar](acesso/LEIA.md))
 - **14 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word e códigos
 
@@ -27,7 +32,7 @@ Curso interativo, em português do Brasil, para aprender a usar as ferramentas d
 |---|---|
 | `index.html` | a página |
 | `curso.js` | as 13 aulas principais, o guia e o desafio |
-| `bonus.js` | as 8 aulas bônus, os exercícios, o glossário e as trilhas |
+| `bonus.js` | as 8 aulas bônus, os 5 assuntos, os exercícios, o glossário e as trilhas por perfil |
 | `docs.js`, `planilhas.js` | os documentos, os códigos e as planilhas da biblioteca |
 | `extras.js` | leitor de documentos, exercícios e simuladores |
 | `trilha.js` | barra de progresso, trilhas e “Meu progresso” |

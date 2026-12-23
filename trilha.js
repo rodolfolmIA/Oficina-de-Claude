@@ -3,7 +3,7 @@
 // A etapa s4 (Quiz) vale quando existe P[idDaAula]. Aula concluída = quiz respondido até o fim.
 window.TRILHA=({C,P,$,$$,E,ico,salva,app})=>{
 const NM={s1:'Teoria',s2:'Exemplo',s3:'Laboratório',s6:'Documentos',s7:'Exercício',s4:'Quiz',s5:'Praticar'};
-const PR=C.aulas.filter(a=>!a.bonus),BO=C.aulas.filter(a=>a.bonus),acha=id=>C.aulas.find(a=>a.id===id);
+const acha=id=>C.aulas.find(a=>a.id===id),AS=C.assuntos.map(x=>({...x,aulas:C.aulas.filter(a=>a.assunto===x.id)})),selo=a=>a.bonus?' <em class="bn">Bônus</em>':'';
 const nomeEt=(a,k)=>k==='s6'&&(a.docs||[]).length===1?'Documento':NM[k];
 const passos=a=>['s1','s2','s3',...((a.docs||[]).length?['s6']:[]),'s7','s4','s5'];
 const feita=(a,k,p=P)=>k==='s4'?p[a.id]!=null:!!p._s?.[a.id]?.includes(k);
@@ -11,19 +11,21 @@ const conta=(a,p=P)=>passos(a).filter(k=>feita(a,k,p)).length;
 const resumo=(p=P)=>{let f=0,t=0,n=0;C.aulas.forEach(a=>{f+=conta(a,p);t+=passos(a).length;n+=p[a.id]!=null});return{aulas:n,total:C.aulas.length,etapas:f,de:t,pct:f===t?100:f?Math.max(1,Math.min(99,Math.round(f/t*100))):0}};
 // quem já tinha concluído aulas antes de a barra existir não perde nada
 const antiga=()=>{if(P._s)return;P._s={};C.aulas.forEach(a=>{if(P[a.id]!=null)P._s[a.id]=passos(a).filter(k=>k!=='s4')})};
-const trilhaDe=a=>{const e=C.trilhas[P._t];return e&&e[2].includes(a.id)?{nome:e[0],propria:true,aulas:e[2].map(acha)}:a.bonus?{nome:'Aulas bônus',aulas:BO}:{nome:'Trilha principal',aulas:PR}};
+const trilhaDe=a=>AS.find(x=>x.id===a.assunto);
+// próxima aula: a do perfil escolhido, se esta aula faz parte dele; senão, a ordem do curso
+const depois=a=>{const e=C.trilhas[P._t],i=e?e[2].indexOf(a.id):-1;if(i>=0&&e[2][i+1])return{a:acha(e[2][i+1]),como:'Próxima da sua trilha'};const n=C.aulas[C.aulas.indexOf(a)+1];return n?{a:n,como:n.assunto===a.assunto?'Próxima':'Próximo assunto, '+trilhaDe(n).nome}:null};
 
 /* ---------- peças: a fita métrica ---------- */
 const fita=(a,p=P)=>`<span class="ft" role="img" aria-label="${conta(a,p)} de ${passos(a).length} etapas feitas">${passos(a).map(k=>`<i class="${feita(a,k,p)?'ok':''}"></i>`).join('')}</span>`;
-const fitaGeral=(p=P)=>{const r=resumo(p);return`<span class="ft gde" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}" aria-label="Progresso no curso">${C.aulas.map(a=>`<i style="--p:${conta(a,p)/passos(a).length}" class="${conta(a,p)?'ok':''}"></i>`).join('')}</span>`};
+const fitaGeral=(p=P)=>{const r=resumo(p);return`<span class="ft gde" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}" aria-label="Progresso no curso">${C.aulas.map(a=>`<i style="--p:${conta(a,p)/passos(a).length}" class="${conta(a,p)?'ok':''}${a!==C.aulas[0]&&a===trilhaDe(a).aulas[0]?' g1':''}"></i>`).join('')}</span>`};
 const estado=(a,p=P)=>{const n=conta(a,p),t=passos(a).length,f=passos(a).filter(k=>!feita(a,k,p));if(p[a.id]!=null)return`Concluída, ${p[a.id]} de ${a.quiz.length} no quiz`;return n?(f.length<4?'Falta: '+f.map(k=>nomeEt(a,k)).join(', '):`${n} de ${t} etapas`):`${a.min} minutos`};
 // uma aula por linha, na ordem; com link para quem estuda, sem link no painel do administrador
-const mapa=(aulas,{p=P,atual,link=true}={})=>`<ol class="mp">${aulas.map((a,i)=>{const d=`<b class="nr">${p[a.id]!=null?'✓':i+1}</b>${ico(a.icone)}<span class="nm">${E(a.nome)}<small>${E(estado(a,p))}</small></span>${fita(a,p)}`;return`<li class="${a===atual?'at ':''}${p[a.id]!=null?'fe':''}">${link?`<a href="#aula-${a.id}"${a===atual?' aria-current="page"':''}>${d}</a>`:`<div>${d}</div>`}</li>`}).join('')}</ol>`;
+const mapa=(aulas,{p=P,atual,link=true}={})=>`<ol class="mp">${aulas.map((a,i)=>{const d=`<b class="nr">${p[a.id]!=null?'✓':i+1}</b>${ico(a.icone)}<span class="nm">${E(a.nome)}${selo(a)}<small>${E(estado(a,p))}</small></span>${fita(a,p)}`;return`<li class="${a===atual?'at ':''}${p[a.id]!=null?'fe':''}">${link?`<a href="#aula-${a.id}"${a===atual?' aria-current="page"':''}>${d}</a>`:`<div>${d}</div>`}</li>`}).join('')}</ol>`;
 const quantas=(T,p=P)=>`${T.aulas.filter(a=>p[a.id]!=null).length} de ${T.aulas.length} aulas concluídas`;
 
 /* ---------- barra fixa da aula ---------- */
 let viva=null; // barra da aula aberta
-const barra=a=>{const T=trilhaDe(a);return`<div class="tri w"><div><div class="tl1"><p><b class="agora"></b> <span class="cta" role="status"></span></p><button class="ab-t" aria-expanded="false" aria-controls="tpn"><span class="so">${E(T.nome)}:</span><span class="mo-t">Trilha:</span> aula ${T.aulas.indexOf(a)+1} de ${T.aulas.length}</button></div>
+const barra=a=>{const T=trilhaDe(a);return`<div class="tri w"><div><div class="tl1"><p><b class="agora"></b> <span class="cta" role="status"></span></p><button class="ab-t" aria-expanded="false" aria-controls="tpn"><span class="so">${E(T.nome)}:</span><span class="mo-t">Assunto:</span> aula ${T.aulas.indexOf(a)+1} de ${T.aulas.length}</button></div>
   <div class="est" role="group" aria-label="Etapas desta aula">${passos(a).map(k=>`<button data-s="${k}"><i></i><span></span></button>`).join('')}</div><div class="tpn" id="tpn" hidden></div></div></div>`};
 function liga(a){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t'),pn=$('#tpn'),ps=passos(a);let k=-1;
   const vai=s=>$('#'+s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -32,7 +34,7 @@ function liga(a){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t'),pn=$('#t
     if(!pn.hidden)lista();
     $$('.et').forEach(e=>{const s=e.dataset.et,j=ps.indexOf(s),px=ps[j+1],f=feita(a,s);e.innerHTML=s==='s5'?(f?'<b class="fei">✓ Etapa concluída</b>':'<button class="pri" data-ok>Já pratiquei: concluir etapa</button>'):f?`<b class="fei">✓ Etapa concluída</b><button data-ir="${px}">Ir para ${nomeEt(a,px)}</button>`:`<button data-ok data-ir="${px}">Concluir ${nomeEt(a,s).toLowerCase()} e ir para ${nomeEt(a,px)}</button>`});
     const z=$('#falta');if(z){const f=ps.filter(s=>!feita(a,s));z.innerHTML=f.length?(n?`Nesta aula ainda ${f.length>1?'faltam':'falta'}: ${f.map(s=>`<a href="#" data-ir="${s}">${nomeEt(a,s)}</a>`).join(', ')}.`:''):'<b>✓ Todas as etapas desta aula estão feitas.</b>'}};
-  const lista=()=>{const y=pn.scrollTop;pn.innerHTML=`<div class="tc"><div><h2>${E(T.nome)}</h2><p>${quantas(T)}</p></div><button class="fx-t">Fechar</button></div>${mapa(T.aulas,{atual:a})}<a class="vt" href="#progresso">Ver o curso inteiro</a>`;pn.scrollTop=y;$('.fx-t',pn).onclick=()=>{abre(false);bt.focus()}};
+  const lista=()=>{const y=pn.scrollTop;pn.innerHTML=`<div class="tc"><div><h2>${E(T.nome)}</h2><p>${E(T.frase)} ${quantas(T)}.</p></div><button class="fx-t">Fechar</button></div>${mapa(T.aulas,{atual:a})}<a class="vt" href="#progresso">Ver o curso inteiro</a>`;pn.scrollTop=y;$('.fx-t',pn).onclick=()=>{abre(false);bt.focus()}};
   const abre=v=>{pn.hidden=!v;bt.setAttribute('aria-expanded',v);if(v){lista();const at=$('.at',pn);if(at)pn.scrollTop=at.offsetTop-pn.clientHeight/2}};
   bt.onclick=()=>abre(pn.hidden);
   viva={a,pinta,abre,bt,
@@ -58,8 +60,7 @@ document.addEventListener('click',e=>{if(viva&&viva.bt.isConnected&&!e.target.cl
 function progresso(conta){const r=resumo(),t=C.trilhas[P._t];
   app.innerHTML=`<div class="cab w"><section><div style="display:block"><h1>Meu progresso</h1><p>${r.aulas} de ${r.total} aulas concluídas, ${r.pct}% do curso.${conta?'':' O progresso existe só neste navegador.'}</p><div style="max-width:720px;margin-top:16px">${fitaGeral()}</div></div></section></div>
   ${conta?`<div class="sup w"><section>${conta}</section></div>`:''}
-  <div class="w"><section>${t?`<h2>Sua trilha: ${E(t[0])}</h2><p style="margin-top:8px">${quantas({aulas:t[2].map(acha)})}</p>${mapa(t[2].map(acha))}<div style="height:44px"></div>`:''}<h2>Trilha principal</h2><p style="margin-top:8px">${quantas({aulas:PR})}. Cada pedaço da fita é uma etapa: teoria, exemplo, laboratório, exercício, quiz e prática.</p>${mapa(PR)}
-  <h2 style="margin-top:44px">Aulas bônus</h2><p style="margin-top:8px">${quantas({aulas:BO})}. Aqui há uma etapa a mais em cada aula: os documentos.</p>${mapa(BO)}
+  <div class="w"><section>${t?`<h2>Sua trilha: ${E(t[0])}</h2><p style="margin-top:8px">${quantas({aulas:t[2].map(acha)})}</p>${mapa(t[2].map(acha))}<div style="height:44px"></div>`:''}${AS.map((x,i)=>`<h2${i?' style="margin-top:44px"':''}>${E(x.nome)}</h2><p style="margin-top:8px">${quantas(x)}.${i?'':' Cada pedaço da fita é uma etapa da aula, da teoria à prática.'}</p>${mapa(x.aulas)}`).join('')}
   <h2 style="margin-top:44px">Desafio final</h2><p style="margin-top:8px">${P._d!=null?`Seu recorde é ${P._d} de ${P._dn||C.desafio.length}.`:`${C.desafio.length} situações reais, misturando tudo.`}</p><div class="fim" style="margin-top:14px"><a class="bt" href="#desafio">${P._d!=null?'Tentar de novo':'Fazer o desafio'}</a></div></section></div>`}
-return{passos,feita,conta,resumo,antiga,trilhaDe,fita,fitaGeral,mapa,estado,barra,liga,etapa,progresso,PR,BO,nomeEt,
+return{passos,feita,conta,resumo,antiga,trilhaDe,fita,fitaGeral,mapa,estado,barra,liga,etapa,progresso,AS,quantas,selo,depois,nomeEt,
   marca:()=>viva?.a&&$('.tri')&&viva.marca(),pinta:()=>$('.tri')&&viva?.pinta(),solta:()=>{viva=null}}};

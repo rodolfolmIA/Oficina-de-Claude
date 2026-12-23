@@ -388,7 +388,16 @@ C.desafio.push(
 ["As vendas subiram, e o caixa não. Por onde começar?",["Cruzar pedidos entregues com notas emitidas","Pedir um empréstimo para cobrir o intervalo","Aumentar a meta de vendas do mês que vem"],"faturamento","Entregue sem nota não aparece em relatório nenhum."],
 ["O item sai 10 por dia, chega em 7 dias e tem reserva de 30.",["Comprar quando chegar a 100","Comprar quando chegar a 30","Comprar todo dia 1º"],"estoque","10 × 7 + 30 = 100."]);
 
-// ---------- trilhas por perfil
+// ---------- assuntos: a organização do curso. Toda aula entra em um, e a ordem daqui é a ordem do curso
+C.assuntos=[
+{id:"primeiros-passos",nome:"Primeiros passos",frase:"O que é o Claude, qual modelo usar e onde ele funciona.",aulas:["conheca","modelos","lugares"]},
+{id:"pedir-e-conferir",nome:"Pedir e conferir",frase:"Escrever um bom pedido e saber quando confiar na resposta.",aulas:["conversar","fluencia","boas-praticas"]},
+{id:"dia-a-dia",nome:"Ferramentas do dia a dia",frase:"Guardar contexto, criar, ligar seus aplicativos e delegar.",aulas:["projetos","artifacts","conectores","skills","tarefas"]},
+{id:"sistemas",nome:"Sistemas e programação",frase:"Da planilha ao aplicativo na loja. Todo o código do curso está aqui.",aulas:["code","code-avancado","api","microsoft","google","apps"]},
+{id:"empresa",nome:"Claude na empresa",frase:"Escolher, medir e aplicar em finanças, faturamento e estoque.",aulas:["organizacao","financeiro","faturamento","estoque"]}];
+{const o=C.assuntos.flatMap(x=>x.aulas);C.aulas.forEach(a=>{a.assunto=C.assuntos.find(x=>x.aulas.includes(a.id))?.id||"empresa"});C.aulas.sort((a,b)=>(o.indexOf(a.id)+1||99)-(o.indexOf(b.id)+1||99))}
+
+// ---------- trilhas por perfil: atalho opcional, só sugere uma ordem
 C.trilhas=[
 ["Nunca usei IA","Do zero ao primeiro resultado útil.",["conheca","conversar","fluencia","projetos","boas-praticas"]],
 ["Trabalho em escritório","Menos copiar e colar, mais tempo livre.",["conversar","projetos","conectores","lugares","tarefas","skills"]],
@@ -453,5 +462,5 @@ C.glossario=[
 ["TestFlight","Aplicativo da Apple para testar versões antes da loja.","apps"],
 ["Token","Pedaço de texto que o modelo lê ou escreve. É a unidade de cobrança da API.","modelos"]];
 
-C.novidades.unshift(["23/12/2026","Quarta edição: o curso agora se chama Oficina de Claude. Cada aula tem uma barra que enche conforme você estuda e mostra a trilha completa do assunto. A tela “Meu progresso” reúne tudo. Aulas que você já tinha concluído continuam concluídas."],["23/12/2026","Terceira edição: 8 aulas bônus (boas práticas, projetos em empresas, Microsoft, Google, apps e três projetos práticos), 17 vídeos novos, 14 documentos e planilhas, exercícios com gabarito em todas as aulas, glossário e trilhas por perfil."],["23/12/2026","Correções: proteger pastas no Claude Code é com regra de permissão, e não com hook (texto, quiz e vídeo refeitos); compartilhamento de artifacts por plano; acesso ao Opus e ao Fable; preço do Haiku para textos grandes; disponibilidade do Claude Duet; instalação no Windows. As alternativas dos quizzes foram reescritas, porque a certa se denunciava pelo tamanho, e a pronúncia de “API” foi corrigida em três vídeos."]);
+C.novidades.unshift(["23/12/2026","As 21 aulas agora estão organizadas em 5 assuntos: Primeiros passos, Pedir e conferir, Ferramentas do dia a dia, Sistemas e programação e Claude na empresa. As aulas extras entraram no assunto delas, com o selo Bônus. O seu progresso não muda."],["23/12/2026","Quarta edição: o curso agora se chama Oficina de Claude. Cada aula tem uma barra que enche conforme você estuda e mostra a trilha completa do assunto. A tela “Meu progresso” reúne tudo. Aulas que você já tinha concluído continuam concluídas."],["23/12/2026","Terceira edição: 8 aulas bônus (boas práticas, projetos em empresas, Microsoft, Google, apps e três projetos práticos), 17 vídeos novos, 14 documentos e planilhas, exercícios com gabarito em todas as aulas, glossário e trilhas por perfil."],["23/12/2026","Correções: proteger pastas no Claude Code é com regra de permissão, e não com hook (texto, quiz e vídeo refeitos); compartilhamento de artifacts por plano; acesso ao Opus e ao Fable; preço do Haiku para textos grandes; disponibilidade do Claude Duet; instalação no Windows. As alternativas dos quizzes foram reescritas, porque a certa se denunciava pelo tamanho, e a pronúncia de “API” foi corrigida em três vídeos."]);
 }
