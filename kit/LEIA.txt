@@ -1,0 +1,33 @@
+COMO REFAZER OS VÍDEOS DA OFICINA DO CLAUDE
+
+Arquivos
+  roteiros.js  texto da narração e das cenas de cada vídeo (é o que se edita)
+  palco.html   palco animado das cenas
+  gerar.js     grava os MP4, as capas e o ../videos.js
+  voz.py       narração em português
+  planilhas.py dados e fórmulas das quatro planilhas; grava o ../planilhas.js
+
+Preparação
+  1. Baixe o repositório inteiro.
+  2. Tenha Node com Playwright, ffmpeg e Python 3.
+  3. pip install kokoro-onnx soundfile numpy
+  4. Baixe kokoro-v1.0.onnx e voices-v1.0.bin em
+     github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+
+Dentro de kit/
+  python voz.py PASTA_MODELOS PASTA_AUDIO 0 1      narração de todos
+  SO=modelos-teoria python voz.py PASTA_MODELOS PASTA_AUDIO 0 1   só os vídeos citados
+  SO=modelos-teoria node gerar.js PASTA_AUDIO ../v  só os vídeos citados
+  node gerar.js indice PASTA_AUDIO                  refaz ../videos.js (depois de voz.py)
+
+Onde fica cada coisa
+  curso.js    as 13 aulas principais, o guia e o desafio
+  bonus.js    as 8 aulas bônus, os exercícios de todas as aulas, o glossário e as trilhas
+  docs.js     os documentos e códigos da biblioteca
+  extras.js   leitor de documentos, geração de Excel e Word, exercícios e simuladores
+
+Regras
+  - Os números dos vídeos, das aulas e das planilhas são os mesmos. Mudou um, confira os três.
+  - Em perguntas de vídeo, a primeira opção é a correta.
+  - Nome em inglês pronunciado errado: corrija em FON, dentro de voz.py.
+  - Mudou preço ou versão de modelo? Refaça modelos-teoria e modelos-exemplo.
