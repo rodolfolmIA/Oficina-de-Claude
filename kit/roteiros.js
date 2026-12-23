@@ -3,7 +3,7 @@
 // Em p.o, a PRIMEIRA opção é a correta. Vozes: dora (teoria) e alex (exemplos).
 module.exports = {
 boasvindas: { a: "boasvindas", t: "Boas-vindas à oficina", v: "dora", i: "chave", c: [
-  { k: "abre", d: ["Oficina do Claude", "Aprenda fazendo, uma ferramenta por vez"], f: ["Olá! Eu sou a Dora, e dou as aulas de teoria.", "O Alex, meu colega, mostra os exemplos na prática."] },
+  { k: "abre", d: ["Oficina de Claude", "Aprenda fazendo, uma ferramenta por vez"], f: ["Olá! Eu sou a Dora, e dou as aulas de teoria.", "O Alex, meu colega, mostra os exemplos na prática."] },
   { k: "passos", d: ["Como funciona cada aula", ["Teoria em um minuto", "Exemplo prático com pedidos prontos", "Laboratório para você decidir", "Quiz que explica cada resposta"]], f: ["Cada aula tem quatro partes.", "Uma teoria curta.", "Um exemplo real, com pedidos prontos para copiar.", "Um laboratório, onde quem decide é você.", "E um quiz que explica cada resposta."] },
   { k: "frase", d: ["Errar aqui é de graça", "de graça"], f: ["Às vezes eu paro o vídeo e faço uma pergunta.", "Responda sem medo. Errar aqui é de graça, e é assim que a memória fixa."] },
   { k: "resumo", d: ["Assista", "Pratique", "Use hoje"], f: ["Assista, pratique e use no mesmo dia. Vamos começar?"] } ] },

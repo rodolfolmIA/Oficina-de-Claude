@@ -1,4 +1,4 @@
-COMO REFAZER OS VÍDEOS DA OFICINA DO CLAUDE
+COMO REFAZER OS VÍDEOS DA OFICINA DE CLAUDE
 
 Arquivos
   roteiros.js  texto da narração e das cenas de cada vídeo (é o que se edita)
