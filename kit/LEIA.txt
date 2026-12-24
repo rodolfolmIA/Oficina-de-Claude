@@ -2,14 +2,14 @@ COMO MANTER EM DIA O CURSO IA DO ZERO AO ESPECIALISTA
 
 Mudou alguma coisa? O caminho é este
   1. Mude no lugar certo:
-     nome, subtítulo, aviso, personagem ou endereço    ../marca.js
+     nome, autoria, frase, aviso, personagem, endereço ../marca.js
      modelo, preço, plano, limite ou prazo             ../fatos.js, com a data nova em "visto"
      fala ou cena de um vídeo                          roteiros.js
      palavra lida errado na narração                   pronuncia.json
      texto de aula, documento ou exercício             o arquivo da aula (lista no fim)
      números de uma planilha                           planilhas.py
   2. Dentro de kit/, rode:  node conferir.js
-     Ele lista cada vídeo, capa, planilha e texto que ficou para trás e dá o comando para refazer.
+     Ele lista cada vídeo, capa, planilha, imagem e texto que ficou para trás e dá o comando para refazer.
   3. Refaça o que ele listou e rode de novo, até aparecer "Tudo em dia".
 
 O selo dos vídeos
@@ -18,6 +18,7 @@ O selo dos vídeos
   O palco.html entra em todos: mudou uma linha dele, os 80 vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
+  A imagem de prévia do link, previa.png, também tem selo.
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
 Outras perguntas que o conferidor responde
@@ -38,6 +39,9 @@ Gravar vídeos
   Planilhas (precisa de openpyxl e do LibreOffice):
     python planilhas.py PASTA_TEMPORARIA                         calcula, grava ../planilhas.js e registra o selo
 
+  Imagem de prévia do link, a que aparece no WhatsApp (precisa de Node com Playwright):
+    node previa.js                                               desenha ../previa.png e registra o selo
+
 Arquivos do kit
   roteiros.js     fala e cenas dos vídeos. É o que se edita
   pronuncia.json  como nomes em inglês e siglas são lidos
@@ -45,6 +49,7 @@ Arquivos do kit
   voz.py          narração
   gerar.js        vídeos, capas e índice
   planilhas.py    dados e fórmulas das planilhas
+  previa.js       imagem de prévia do link
   conferir.js     conferidor
   selos.json      selos. Gerado, não se edita
   base.js         o que os programas têm em comum

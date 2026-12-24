@@ -1,5 +1,5 @@
 // BASE COMUM do kit: roteiros já com os nomes da marca, texto falado, selo de cada vídeo e índice dos vídeos.
-// Quem usa: voz.py (narração), gerar.js (imagem) e conferir.js (o que está desatualizado).
+// Quem usa: voz.py (narração), gerar.js (imagem), previa.js (cartão do link) e conferir.js (o que está desatualizado).
 // Selo = resumo de tudo que entrou na gravação. Mudou a fala, a cena, a voz, o desenho ou o arquivo, o selo deixa de bater.
 const fs=require('fs'),path=require('path'),cr=require('crypto'),dir=__dirname,raiz=path.join(dir,'..');
 // o Git do Windows pode trocar a quebra de linha (\r\n). Texto é lido sempre do mesmo jeito, para o selo não mudar à toa
@@ -30,7 +30,7 @@ const selo=id=>{const v=R[id],n=narra(id);return{
   cena:v.c.map(c=>resumo([c.k,c.d,c.f]))}};
 const SELOS=()=>tem('kit/selos.json')?JSON.parse(le('kit/selos.json')):{videos:{},planilhas:{}};
 const gravaSelos=s=>{const l=o=>Object.keys(o).map(k=>JSON.stringify(k)+': '+JSON.stringify(o[k])).join(',\n');
-  fs.writeFileSync(path.join(raiz,'kit/selos.json'),`{\n"leia": "Gerado por gerar.js. É o que entrou em cada vídeo, capa e planilha. Não edite à mão: rode node conferir.js.",\n"videos": {\n${l(s.videos)}\n},\n"planilhas": ${JSON.stringify(s.planilhas)}\n}\n`)};
+  fs.writeFileSync(path.join(raiz,'kit/selos.json'),`{\n"leia": "Gerado por gerar.js, planilhas.py e previa.js. É o que entrou em cada vídeo, capa e planilha e na imagem de prévia. Não edite à mão: rode node conferir.js.",\n"videos": {\n${l(s.videos)}\n},\n"planilhas": ${JSON.stringify(s.planilhas)},\n"previa": ${JSON.stringify(s.previa||{})}\n}\n`)};
 // o que mudou desde a gravação: lista de frases prontas, vazia quando está em dia. rapido=true não lê os arquivos de vídeo
 const mudou=(id,s,rapido)=>{if(!s)return['nunca foi gravado'];const n=selo(id),m=[],dif=(a,b)=>a.map((x,i)=>x===b[i]?0:i+1).filter(Boolean),lista=l=>(l.length>1?'cenas ':'cena ')+l.join(', ');
   if(n.voz!==s.voz)m.push('a voz ou o ritmo da narração mudou');

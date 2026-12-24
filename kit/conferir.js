@@ -43,6 +43,9 @@ const velho=b.le('videos.js'),x=/"x":("(?:[^"\\]|\\.)*")/.exec(velho),certo=velh
 const pl=[];if(!S.planilhas.fonte)pl.push('as planilhas ainda não têm registro');else{if(S.planilhas.fonte!==b.arquivo('kit/planilhas.py'))pl.push('planilhas.py mudou depois que as planilhas foram feitas');if(S.planilhas.saida!==b.arquivo('planilhas.js'))pl.push('planilhas.js não é o que o programa gerou')}
 erro('Planilhas para refazer',pl,['Dentro de kit/: python planilhas.py <pasta-temporária>']);ok('Planilhas em dia. Documentos do Word e certificado são montados na hora, a partir do texto atual',pl);
 const cop=[['palco.html','palco.txt'],['voz.py','voz.txt'],['planilhas.py','planilhas.txt']].filter(([a,c])=>b.tem('kit/'+c)&&b.arquivo('kit/'+a)!==b.arquivo('kit/'+c)).map(([a,c])=>`kit/${c} está diferente de kit/${a}`);erro('Cópias em texto',cop,['Copie de novo o arquivo original por cima do .txt']);
+// imagem de prévia do link, e quem aponta para ela
+const pv=[],sp=S.previa||{};if(!b.tem('previa.png'))pv.push('previa.png não existe');else{if(sp.fonte!==require('./previa.js').fonte())pv.push('o nome, a frase ou um desenho mudou depois que previa.png foi feita');if(sp.saida!==b.arquivo('previa.png'))pv.push('previa.png não é a que o programa fez')}
+erro('Imagem de prévia do link',pv,['Dentro de kit/: node previa.js']);ok('Imagem de prévia do link em dia',pv);
 // 4. nomes antigos e empresas reais, em todo arquivo de texto
 const arqs=[],lista=(p='')=>{for(const f of fs.readdirSync(path.join(b.raiz,p),{withFileTypes:true})){const q=p?p+'/'+f.name:f.name;if(f.isDirectory()){if(!/^(v|\.git|node_modules)$/.test(f.name))lista(q)}else if(/\.(js|html|md|gs|txt|py|json|yml)$|^(LICENSE|NOTICE)$/.test(f.name)&&q!=='marca.js')arqs.push(q)}};lista();
 const nomes=[];for(const n of[...MARCA.antigos,...MARCA.semCaso]){const r=inteira(lit(n));for(const f of arqs)if(r.test(b.le(f)))nomes.push(`“${n}” ainda está em ${f}`)}
@@ -61,8 +64,10 @@ erro('Estrutura do curso',e);ok(`${C.aulas.length} aulas em ${C.assuntos.length}
 // 7. números e nome nos textos fixos
 const T={aulas:C.aulas.length,assuntos:C.assuntos.length,'v[ií]deos|videoaulas':Object.keys(R).length,arquivos:Object.keys(D).length},fx=[];
 for(const f of['index.html','README.md','acesso/LEIA.md','acesso/CLOUDFLARE.md','kit/LEIA.txt','LICENSE','CREDITOS.md'])if(b.tem(f)){const s=b.le(f);if(!s.toLowerCase().includes(MARCA.curso.toLowerCase()))fx.push(`${f}: falta o nome do curso`);if(/^(index|README)/.test(f))for(const[k,n]of Object.entries(T)){const m=s.match(new RegExp('(\\d+) (?:'+k+')'));if(m&&+m[1]!==n)fx.push(`${f}: diz “${m[0]}”, e o certo é ${n}`)}}
-if(b.tem('README.md')&&!b.le('README.md').includes(MARCA.site))fx.push('README.md: falta o endereço do site');
-erro('Textos fixos',fx,['Nome e números também ficam escritos no começo do index.html, no README.md e nos avisos']);ok('Nome e números certos no index.html e nos textos do repositório',fx);
+if(b.tem('README.md')){if(!b.le('README.md').includes(MARCA.site))fx.push('README.md: falta o endereço do site');if(!b.le('index.html').includes(`property="og:image" content="${MARCA.site}previa.png"`))fx.push('index.html: a prévia do link não aponta para '+MARCA.site+'previa.png')}
+if(!b.le('index.html').includes('rel="artifact-thumbnail" href="previa.png"'))fx.push('index.html: falta a linha da imagem de prévia, artifact-thumbnail');
+for(const f of['LICENSE','README.md'])if(b.tem(f)&&!b.le(f).includes(MARCA.direitos))fx.push(`${f}: falta a linha “${MARCA.direitos}”`);
+erro('Textos fixos',fx,['Nome e números também ficam escritos no começo do index.html, no README.md e nos avisos']);ok('Nome, autoria, números e prévia do link certos no index.html e nos textos do repositório',fx);
 // 8. fatos com data
 FATOS.grupos.forEach(g=>{const n=FATOS.idade(g.visto);if(n>FATOS.validade)avisos.push(`${g.id}: conferido há ${n} dias. Fonte: ${g.fonte[0][1]}`)});if(!avisos.length)bom.push(`Preços, planos e prazos conferidos há menos de ${FATOS.validade} dias (o mais antigo é de ${FATOS.visto})`);
 

@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>IA do Zero ao Especialista</title>
+<link rel="artifact-thumbnail" href="previa.png">
 <meta name="claude:search" content="Curso interativo em português do Brasil para aprender a usar o Claude na prática, do primeiro pedido aos projetos da empresa. São 39 aulas em 7 assuntos: primeiros passos, pedir e conferir, ferramentas do dia a dia, Claude Duet, sistemas e programação, segurança, Claude na empresa. Inclui boas práticas, segurança de dados e contas, golpes e injeção de instruções, publicar site com entrada, GitHub do zero, Claude no Excel, Word, PowerPoint e Outlook, rotinas administrativas, Microsoft 365, Google Workspace, apps Android e iPhone, financeiro, faturamento e estoque. Traz 80 videoaulas curtas, exercícios com gabarito, simuladores, projeto final com régua, certificado de curso livre, glossário e biblioteca com planilhas e documentos. Visual de oficina, painel amarelo. Também: curso de Claude, curso de IA, treinamento de IA, fluxo de caixa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23ffc825'/%3E%3Cpath d='M22 24h46q10 0 14 18H60v8H22z' fill='%231b1a17'/%3E%3Cpath d='M36 50h16l3 32H33z' fill='%23b8250f'/%3E%3C/svg%3E">
 <meta name="description" content="Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa. Curso independente, em português: 39 aulas em 7 assuntos, 80 vídeos curtos, 34 planilhas, documentos e códigos para baixar, exercícios com gabarito e projeto final.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/">
 <meta property="og:title" content="IA do Zero ao Especialista">
 <meta property="og:description" content="Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa. Curso independente, em português: 39 aulas em 7 assuntos, 80 vídeos curtos, 34 planilhas, documentos e códigos para baixar, exercícios com gabarito e projeto final.">
+<meta property="og:image" content="https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Parede de oficina amarela, cheia de ferramentas, com uma placa no meio: IA do Zero ao Especialista. Aprenda a usar o Claude na prática.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#191710);--ink:light-dark(#1b1a17,#f5f0e1);--mut:light-dark(#5d584b,#b9b19b);--am:light-dark(#ffc825,#e3ab0c);--furo:light-dark(#dfa600,#b98905);--sup:light-dark(#fff3cc,#2a2617);--lin:light-dark(#1b1a17,#5b543f);--ac:light-dark(#cf2e16,#ff7a5f);--sac:light-dark(#fff,#191710);--ok:light-dark(#1c6b3a,#7ed09a);--pr:#1b1a17;--cz:light-dark(#b3ab98,#6e6753)}
@@ -320,7 +329,7 @@ function guia(){app.innerHTML=`<div class="cab w"><section><div style="display:b
 function oficial(){const t=[...new Set(C.catalogo.map(c=>c[1]))];app.innerHTML=`<div class="cab w"><section><div style="display:block"><h1>Cursos oficiais da Anthropic</h1><p>A Claude Academy é gratuita e ainda não tem versão em português. O catálogo antigo, no Skilljar, deu lugar a ela.</p></div></section></div><div class="w"><section><div class="pt">${t.map(x=>`<div><h2>${E(x)}</h2><ul class="lk">${C.catalogo.filter(c=>c[1]===x).map(c=>`<li><a href="${E(c[2])}">${E(c[0])}</a>${c[3]?` · ${E(c[3])}`:''}</li>`).join('')}</ul></div>`).join('')}</div><div class="fim"><a class="bt pri" href="https://academy.claude.com/courses">Abrir o catálogo completo</a></div></section></div>`}
 const meu=()=>{T.progresso(A.conta(),G.exige());const s=$('#sair');if(s)s.onclick=e=>A.sair(e.target)};
 function rota(fica){const y=scrollY;T.solta();$$('video').forEach(v=>v.pause());const h=location.hash.slice(1),a=C.aulas.find(x=>'aula-'+x.id===h);
-  if(A.trancado()){A.porta(ico);scrollTo(0,0);return}
+  if(A.trancado()&&h!=='privacidade'&&h!=='sobre'){A.porta(ico);scrollTo(0,0);return}
   a?aula(a):h==='progresso'?meu():h==='admin'?A.admin():h==='guia'?guia():h==='oficial'?oficial():h==='desafio'?desafio():h==='revisar'?revisao():h==='glossario'?X.glossario():h==='fatos'||h.startsWith('fato-')?G.fatos():h==='projeto'?G.projeto():h==='certificado'?G.certificado():h==='privacidade'?G.privacidade():h==='sobre'?G.sobre():h==='biblioteca'||h.startsWith('doc-')?X.biblioteca(h.slice(4)):inicio();
   scrollTo(0,fica===true?y:0);const ir=h==='bonus'?'assuntos':h;if(ir==='assuntos'||/^(doc|assunto|fato)-/.test(ir))$('#'+CSS.escape(ir))?.scrollIntoView()}
 A.inicia(T,rota);addEventListener('hashchange',rota);rota();A.abre();

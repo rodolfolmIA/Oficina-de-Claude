@@ -36,20 +36,20 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 
 ## Como manter em dia
 
-Nome, personagens e avisos moram em `marca.js`. Modelos, preços, planos e limites moram em `fatos.js`, com data. Mudou algum deles? Dentro de `kit/`, rode:
+Nome, autoria, personagens e avisos moram em `marca.js`. Modelos, preços, planos e limites moram em `fatos.js`, com data. Mudou algum deles? Dentro de `kit/`, rode:
 
 ```
 node conferir.js
 ```
 
-Ele lista cada vídeo, capa, planilha e texto que ficou para trás e dá o comando para refazer. As [instruções do kit](kit/LEIA.txt) explicam o resto.
+Ele lista cada vídeo, capa, planilha, imagem e texto que ficou para trás e dá o comando para refazer. As [instruções do kit](kit/LEIA.txt) explicam o resto.
 
 O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **Actions**, em “Conferir o curso”.
 
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | a página |
-| `marca.js` | nome, subtítulo, avisos, personagens e endereços |
+| `marca.js` | nome, autoria, subtítulo, avisos, personagens e endereços |
 | `fatos.js` | modelos, preços, planos, limites e prazos, com data e fonte |
 | `curso.js` | as 13 aulas principais, o guia e o desafio |
 | `duet.js` | as 4 aulas do Claude Duet |
@@ -63,7 +63,8 @@ O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **A
 | `trilha.js` | barra de progresso, trilhas e “Meu progresso” |
 | `acesso.js`, `config.js`, `acesso/` | entrada por e-mail, painel do administrador e guias |
 | `videos.js`, `v/` | falas, tempos, capas e vídeos |
-| `kit/` | roteiros, conferidor e programas para refazer os vídeos e as planilhas |
+| `previa.png` | imagem que aparece quando alguém recebe o link |
+| `kit/` | roteiros, conferidor e programas para refazer os vídeos, as planilhas e a imagem do link |
 
 ## Avisos
 
@@ -76,4 +77,4 @@ O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **A
 
 ## Direitos e créditos
 
-© 2026. Todos os direitos reservados. Veja o que pode e o que não pode em [LICENSE](LICENSE). Vozes, bibliotecas e fontes de terceiros estão em [CREDITOS.md](CREDITOS.md).
+© 2026 Rodolfo Martins. Todos os direitos reservados. Veja o que pode e o que não pode em [LICENSE](LICENSE). Vozes, bibliotecas e fontes de terceiros estão em [CREDITOS.md](CREDITOS.md).
