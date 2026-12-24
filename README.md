@@ -44,6 +44,8 @@ node conferir.js
 
 Ele lista cada vídeo, capa, planilha e texto que ficou para trás e dá o comando para refazer. As [instruções do kit](kit/LEIA.txt) explicam o resto.
 
+O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **Actions**, em “Conferir o curso”.
+
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | a página |
