@@ -78,6 +78,42 @@ W["projeto-de-ia"]=[
 ("Riscos",L("Riscos e respostas","Probabilidade e impacto de 1 a 5. Nota de 12 para cima precisa de resposta antes do piloto.",["Risco","Probabilidade","Impacto","Nota","Nível","Resposta","Dono"],[[a,p,m_,f"=B{4+i}*C{4+i}",f'=IF(D{4+i}>=12,"Alto",IF(D{4+i}>=6,"Médio","Baixo"))',re,do] for i,(a,p,m_,re,do) in enumerate(ri)],["","i","i","i","","",""],[38,14,11,9,10,46,20],ent=[0,1,2,5,6])),
 ("90 dias",L("Plano de 90 dias","Cada etapa termina com algo que dá para mostrar.",["Semana","Etapa","Entrega","Quem responde"],[list(x) for x in pl],["","","",""],[11,28,42,20],ent=[0,1,2,3])),
 ]
+# ---------------------------------------------------------------- treino do Excel (aula office-excel): os erros são de propósito, não corrija
+desp=[("Aluguel",3200,3200,3200,3200,3200,3200),("Energia",1480,1390,1520,1410,1365,1310),("Água",210,198,225,240,215,205),("Internet",320,320,320,320,320,320),
+("Limpeza",1150,1150,1150,1150,1150,1150),("Café e copa",410,385,440,402,"418",395),("Correio",96,104,88,1040,92,110),("Papelaria",275,310,290,265,330,280),("Manutenção",600,0,750,380,0,420),("Seguro",265,265,265,265,265,265)]
+tl=[]
+for i,x in enumerate(desp):
+    r=4+i; f=f"=SUM(B{r}:G{r})"
+    if x[0]=="Limpeza": f=f"=SUM(B{r}:E{r})"      # erro 1: para em abril
+    if x[0]=="Energia": f=8745                      # erro 2: total digitado
+    tl.append([*x,f])                               # erro 3: 418 gravado como texto; erro 4: 1040 no lugar de 104
+tl.append(["Total"]+[f"=SUM({c}4:{c}{12 if c=='D' else 13})" for c in "BCDEFGH"])  # erro 5: março sem a última linha
+mes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho"]
+certo=[[(104 if (x[0]=="Correio" and j==4) else int(x[j])) for x in desp] for j in range(1,7)]
+W["treino-excel"]=[
+("Despesas",L("Treino: despesas do escritório, de janeiro a junho","Há cinco erros de propósito nesta aba. Ache antes de abrir o gabarito.",["Despesa",*mes,"Total"],tl,["","m","m","m","m","m","m","m"],[16,13,13,13,13,13,13,14],ent=[1,2,3,4,5,6])),
+("Banco",L("O que saiu do banco","Diferença zero quer dizer que o mês bate. As outras dizem em que mês procurar.",["Mês","Saiu do banco","Total da planilha","Diferença","Situação"],[[mes[j],sum(certo[j]),f"='Despesas'!{'BCDEFG'[j]}14",f"=C{4+j}-B{4+j}",f'=IF(ABS(D{4+j})<0.01,"OK","Conferir")'] for j in range(6)],["","m","m","m",""],[14,16,18,14,14],alerta=[4,"OK"],ent=[1])),
+("Gabarito",L("Os cinco erros","Só abra depois de tentar.",["Célula","O que está errado","Mostra","O certo","Como achar"],[
+["H8","A soma da limpeza para em abril",4600,6900,"Compare a fórmula com a da linha de cima"],
+["H5","O total da energia foi digitado por cima da fórmula",8745,8475,"Procure número onde as vizinhas têm fórmula"],
+["F9","O valor de maio está gravado como texto e fica fora da soma",0,418,"A diferença de maio é exatamente esse valor"],
+["E10","Um zero a mais no correio de abril",1040,104,"Procure o mês que foge do padrão e confira a nota"],
+["D14","A soma de março não pega a última linha, o seguro",7983,8248,"A diferença de março é o valor do seguro"]],["","","m","m",""],[10,44,13,13,46])),
+]
+# ---------------------------------------------------------------- controle administrativo
+HJ="'Parâmetros'!$B$4"; JN="'Parâmetros'!$B$5"
+ct=[("Imobiliária Sol Nascente","Aluguel do galpão",4500,"2027-06-30",90,"Paulo"),("Rede Clara","Internet e telefone",890,"2027-02-01",30,"Renata"),("Limpa Bem","Limpeza do galpão",2380,"2027-03-01",45,"Renata"),("Seguradora Farol","Seguro do galpão",265,"2027-02-27",30,"Paulo"),
+("Copa & Cia","Café e água",410,"2027-09-10",30,"Renata"),("Frota Leve","Aluguel de uma van",3100,"2027-04-05",60,"Paulo"),("Sistema Nota Certa","Emissão de notas",349,"2027-11-30",30,"Financeiro"),("Vigia 24h","Alarme e câmeras",620,"2026-12-20",30,"Paulo")]
+li=[("Alvará de funcionamento","Prefeitura","2027-03-31",60,"Paulo"),("Licença dos bombeiros","Corpo de Bombeiros","2027-01-29",60,"Paulo"),("Licença sanitária","Vigilância sanitária","2027-08-15",90,"Renata"),("Certificado digital da empresa","Autoridade certificadora","2027-02-10",30,"Financeiro"),("Certidão negativa federal","Receita Federal","2027-05-18",15,"Financeiro"),("Recarga dos extintores","Empresa credenciada","2027-01-10",20,"Renata")]
+co=[("Valor por mês",2380,2150,2490),("Produtos por mês",0,380,0),("Taxa de início",0,300,0),("Meses de contrato",12,12,12)]
+ta=[("Terceira cotação da copa","Renata","2027-01-08","Não"),("Fechar o restaurante para 25 pessoas","Paulo","2026-12-30","Sim"),("Consertar a porta do galpão","",None,"Não"),("Enviar documentos ao contador","Renata","2026-12-28","Não"),("Renovar a licença dos bombeiros","Paulo","2027-01-15","Não")]
+W["controle-administrativo"]=[
+("Parâmetros",L("Controle administrativo: parâmetros","A data está fixa para o exemplo. No uso real, troque por =HOJE().",["Item","Valor"],[["Data de referência",d("2027-01-04")],["Dias para começar a preparar",45]],["","d"],[32,16],ent=[1],cel={"B5":"i"})),
+("Contratos",L("Contratos: quando avisar","A data que importa é a data-limite para avisar, e não o vencimento.",["Fornecedor","Objeto","Valor por mês","Vencimento","Dias de aviso","Data-limite","Dias que faltam","Situação","Responsável"],[[a,b,c,d(v),n,f"=D{4+i}-E{4+i}",f"=F{4+i}-{HJ}",f'=IF(D{4+i}<{HJ},"Vencido",IF(G{4+i}<=0,"Avisar agora",IF(G{4+i}<={JN},"Preparar","Em dia")))',q] for i,(a,b,c,v,n,q) in enumerate(ct)],["","","m","d","i","d","i","",""],[26,22,14,13,10,13,11,15,14],alerta=[7,"Em dia"],ent=[0,1,2,3,4,8])),
+("Licenças",L("Alvarás, licenças e certidões","Os prazos são do exemplo. Confirme os seus com cada órgão e com o contador.",["Documento","Quem emite","Vence em","Dias para renovar","Começar em","Situação","Responsável"],[[a,b,d(v),n,f"=C{4+i}-D{4+i}",f'=IF(C{4+i}<{HJ},"Vencido",IF(E{4+i}<={HJ},"Começar agora",IF(E{4+i}-{HJ}<={JN},"Preparar","Em dia")))',q] for i,(a,b,v,n,q) in enumerate(li)],["","","d","i","d","",""],[32,26,13,12,13,16,14],alerta=[5,"Em dia"],ent=[0,1,2,3,6])),
+("Cotações",L("Três propostas na mesma régua","Compare o custo total do período, e não o preço da capa.",["Item","Limpa Bem","Brilho Total","Casa Clara"],[*[list(x) for x in co],["Custo total",*[f"=({c}4+{c}5)*{c}7+{c}6" for c in "BCD"]],["Diferença para a menor",*[f"={c}8-MIN($B$8:$D$8)" for c in "BCD"]]],["","m","m","m"],[26,16,16,16],ent=[1,2,3],cel={"B7":"i","C7":"i","D7":"i"})),
+("Tarefas",L("Pendências das reuniões","Sem dono ou sem prazo, a tarefa não anda. A situação mostra as duas coisas.",["O quê","Quem","Até quando","Feito?","Situação"],[[a,q,d(v) if v else None,f,f'=IF(D{4+i}="Sim","OK",IF(OR(B{4+i}="",C{4+i}=""),"Falta dono ou prazo",IF(C{4+i}<{HJ},"Atrasada","No prazo")))'] for i,(a,q,v,f) in enumerate(ta)],["","","d","",""],[40,14,14,10,22],lista={3:["Sim","Não"]},ent=[0,1,2,3])),
+]
 # ================================================================ grava, calcula, confere e exporta
 FMT={"m":'"R$" #,##0.00',"d":"dd/mm/yyyy","p":"0.0%","i":"#,##0","n":"#,##0.0"}
 out={}

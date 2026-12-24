@@ -5,10 +5,11 @@ Arquivos
   palco.txt    palco animado das cenas; salve como palco.html
   gerar.js     grava os MP4, as capas e o ../videos.js
   voz.txt      narração em português; salve como voz.py
-  planilhas.txt  dados e fórmulas das quatro planilhas; salve como planilhas.py. Ela grava o ../planilhas.js
+  planilhas.txt  dados e fórmulas das seis planilhas; salve como planilhas.py. Ela grava o ../planilhas.js
 
 Preparação
-  1. Baixe a página inteira para uma pasta: index.html, curso.js, duet.js, bonus.js, docs.js,
+  1. Baixe a página inteira para uma pasta: index.html, curso.js, duet.js, github.js,
+     escritorio.js, bonus.js, docs.js,
      planilhas.js, extras.js, videos.js, v/ e kit/.
   2. Tenha Node com Playwright, ffmpeg e Python 3.
   3. pip install kokoro-onnx soundfile numpy
@@ -24,6 +25,8 @@ Dentro de kit/
 Onde fica cada coisa
   curso.js    as 13 aulas principais, o guia e o desafio
   duet.js     as 4 aulas do Claude Duet, os 48 pedidos e os 3 documentos delas
+  github.js   as 4 aulas de GitHub, os 36 pedidos e os 4 documentos delas
+  escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
   bonus.js    as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js     os documentos e códigos da biblioteca
   extras.js   leitor de documentos, geração de Excel e Word, exercícios e simuladores
@@ -33,4 +36,8 @@ Regras
   - Em perguntas de vídeo, a primeira opção é a correta.
   - Nome em inglês pronunciado errado: corrija em FON, dentro de voz.py.
   - Mudou preço ou versão de modelo? Refaça modelos-teoria e modelos-exemplo.
+  - A planilha treino-excel tem cinco erros de propósito. Mudou um valor? Confira a aba Gabarito, a aula office-excel e o vídeo office-excel-exemplo.
+  - Mudou plano, limite ou porta de entrada do GitHub? Confira github.js e os vídeos github-recursos-teoria e github-claude-teoria.
+  - Mudou plano ou recurso do Claude no Office? Confira escritorio.js e os vídeos office-excel-teoria e office-outlook-teoria.
+  - O título de cada pedido pronto é o que fica salvo na lista da pessoa. Não troque sem necessidade.
   - Mudou plano, país ou regra do Duet? Confira duet.js e os vídeos duet-teoria e duet-seguranca-teoria.

@@ -282,7 +282,7 @@ C.docsExtras={
 
 "pedidos-duet":{t:"48 pedidos prontos para o Duet",tipo:"documento",arq:"48-pedidos-para-o-duet.docx",aula:"duet-ideias",r:"Os mesmos do laboratório, por área, para imprimir ou mandar à equipe.",b:[
 ["p","Troque o que está entre colchetes. Avisar: ele só conta. Preparar: ele deixa pronto para você revisar. Fazer: ele age depois da sua aprovação. Comece pelos de avisar."],
-...C.ideias.flatMap(([area,l])=>[["h",area],...l.map(x=>["m",`${x[0]} (${C.degraus[x[1]].toLowerCase()}; usa ${x[2]})`,x[3]])])]},
+...C.ideias.flatMap(([area,l])=>[["h",area],...l.map(x=>["m",`${x[0]} (${C.degraus[x[1]].replace(/^./,m=>m.toLowerCase())}; usa ${x[2]})`,x[3]])])]},
 
 "regras-duet":{t:"Regras da casa para o Duet",tipo:"documento",arq:"regras-para-o-duet.docx",aula:"duet-seguranca",r:"Três listas para copiar, com testes e revisão mensal.",b:[
 ["p","Copie a mensagem, troque os colchetes e mande ao Duet. Depois confira em Configurações, Regras. Mesmo com regra, ele continua pedindo aprovação para ações de maior risco."],
