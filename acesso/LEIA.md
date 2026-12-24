@@ -1,4 +1,4 @@
-# Entrada por e-mail e painel do administrador
+# IA do Zero ao Especialista: entrada por e-mail e painel do administrador
 
 Com esta parte ligada, quem recebe o link do curso informa o e-mail. Só entra quem você cadastrou, e o progresso de cada pessoa aparece para ela e para você.
 
@@ -8,7 +8,7 @@ O controle fica em uma **planilha do Google na sua conta**. É gratuito e leva c
 
 ### 1. Crie a planilha
 
-Abra [sheets.new](https://sheets.new) na conta que vai administrar o curso. Dê um nome, por exemplo **Oficina de Claude: acessos**.
+Abra [sheets.new](https://sheets.new) na conta que vai administrar o curso. Dê um nome, por exemplo **IA do Zero ao Especialista: acessos**.
 
 ### 2. Cole o código
 
@@ -34,7 +34,7 @@ Volte à planilha. Devem existir as abas **Acessos**, **Progresso** e **Configur
 4. Em **Quem pode acessar**, escolha **Qualquer pessoa**. Não escolha “Qualquer pessoa com Conta do Google”: a entrada deixaria de funcionar.
 5. Clique em **Implantar** e copie o endereço do **App da Web**, que termina em `/exec`.
 
-Para conferir, abra esse endereço no navegador. Deve aparecer: *Oficina de Claude: o serviço de acesso está no ar.*
+Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar.*
 
 ### 5. Ligue o curso ao serviço
 
@@ -46,7 +46,7 @@ O endereço pode ficar público: sem um e-mail cadastrado ele não mostra nada. 
 
 ### 6. Entre no painel
 
-Abra **https://rodolfolmia.github.io/Oficina-de-Claude/#admin**, informe o e-mail da sua conta do Google e o código que chegar.
+Abra **https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/#admin**, informe o e-mail da sua conta do Google e o código que chegar.
 
 ## No dia a dia
 
@@ -57,19 +57,20 @@ Abra **https://rodolfolmia.github.io/Oficina-de-Claude/#admin**, informe o e-mai
 | Pausar ou liberar de novo | Em **Ver trilha**, no fim da lista. Vale no próximo contato da pessoa com o serviço. |
 | Apagar os dados de alguém | Em **Ver trilha**, **Remover e apagar progresso**. |
 | Cadastrar pela planilha | Na aba **Acessos**, basta o e-mail na primeira coluna. |
-| Pedir para todos entrarem de novo | Na planilha, menu **Oficina de Claude, Desconectar todo mundo**. |
+| Pedir para todos entrarem de novo | Na planilha, menu **IA do Zero ao Especialista, Desconectar todo mundo**. |
 
 A pessoa continua conectada por 90 dias no mesmo navegador. O painel pede código a cada 7 dias.
 
 ## O que esta entrada protege
 
-- **Sem código por e-mail (como vem):** basta digitar um e-mail da lista. Quem souber o e-mail de um colega entra como ele e vê o progresso dele.
-- **Com código por e-mail:** a pessoa prova que o e-mail é dela. Ligue em **Configurações**, no painel. Uma conta Gmail comum envia até 100 e-mails por dia.
-- **O conteúdo não fica secreto.** Este repositório é público, e quem souber procurar lê os arquivos das aulas sem passar pela entrada. A entrada serve para organizar a turma e acompanhar o progresso. Não coloque aqui material confidencial.
+- **Com código por e-mail (como vem):** a pessoa prova que o e-mail é dela com um código de 6 números. Uma conta Gmail comum envia até 100 e-mails por dia. Para uma turma maior no mesmo dia, libere aos poucos.
+- **Sem código:** basta digitar um e-mail da lista. Quem souber o e-mail de um colega entra como ele e vê o progresso dele. Você liga e desliga em **Configurações**, no painel.
+- **A lista responde.** Quem digita um e-mail descobre se ele está cadastrado, porque a tela avisa.
+- **O conteúdo não fica secreto.** Este repositório é público, e quem souber procurar lê os arquivos das aulas sem passar pela entrada. Ela serve para organizar a turma e acompanhar o progresso. Para fechar o curso de verdade, use a [entrada protegida com o Cloudflare](CLOUDFLARE.md).
 
 ## Dados das pessoas
 
-A planilha guarda e-mail, nome (se você escreveu), etapas feitas, notas dos quizzes, perguntas para rever e datas do primeiro e do último acesso. O texto dos exercícios não sai do navegador da pessoa. A tela de entrada avisa isso. Compartilhe a planilha só com quem precisa e apague os dados de quem pedir.
+A planilha guarda e-mail, nome (se você escreveu), etapas feitas, notas dos quizzes, do desafio e do projeto final, perguntas para rever e datas do primeiro e do último acesso. O texto dos exercícios e do projeto não sai do navegador da pessoa. A tela de entrada e a página “Privacidade” do curso avisam isso. Compartilhe a planilha só com quem precisa e apague os dados de quem pedir.
 
 ## Se algo não funcionar
 
@@ -78,6 +79,7 @@ A planilha guarda e-mail, nome (se você escreveu), etapas feitas, notas dos qui
 | “Não consegui falar com o servidor do curso” | Abra o endereço `/exec` em uma janela anônima. Se pedir login, a implantação não está em **Qualquer pessoa**: refaça o passo 4. Conta de empresa ou escola pode bloquear essa opção; use uma conta Gmail comum. |
 | O curso abre sem pedir e-mail | O `config.js` está vazio ou o site ainda não se atualizou. Espere alguns minutos e recarregue. |
 | O código não chega | Olhe no spam. O limite é de 5 códigos por hora para cada e-mail. |
+| “O limite de e-mails de hoje acabou” | A conta do Google chegou ao limite do dia. Espere até amanhã ou desligue o código por um tempo, no painel. |
 | Mudei o código e nada aconteceu | **Implantar, Gerenciar implantações**, lápis, **Versão: Nova versão**, **Implantar**. Assim o endereço continua o mesmo. |
 
 O serviço foi testado em simulação, com o mesmo código rodando em um Google simulado. O primeiro teste em uma conta de verdade é o seu: faça os passos acima e entre com um segundo e-mail antes de mandar o convite para a turma.

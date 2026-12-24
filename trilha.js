@@ -45,7 +45,7 @@ function liga(a){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t'),pn=$('#t
   $$('.et').forEach(e=>e.onclick=cli);if($('#falta'))$('#falta').onclick=cli;
   // laboratório: conta como feito quando o último dele termina
   const L=a.lab2||a.lab,l=$(a.lab2?'#lab2':'#lab');let toques=0;
-  const FIM={classifica:()=>!!$('#pl',l)?.textContent,monta:()=>toques>1,ordena:()=>$('ol',l)?.children.length===L.passos.length,agente:()=>$('.fim button',l)?.textContent==='Rodar de novo',motor:()=>{const b=$('#px',l);return!!b&&!b.parentNode.hidden&&b.textContent==='Recomeçar'},cacaerro:()=>$('.cf',l)?.textContent==='Recomeçar',simulador:()=>toques>2,ideias:()=>P[L.banco?'_l_'+L.banco:'_l']?.length>0,ramos:()=>!!l.dataset.fim}[L.tipo];
+  const FIM={classifica:()=>!!$('#pl',l)?.textContent,monta:()=>toques>1,ordena:()=>$('ol',l)?.children.length===L.passos.length,agente:()=>$('.fim button',l)?.textContent==='Rodar de novo',motor:()=>{const b=$('#px',l);return!!b&&!b.parentNode.hidden&&b.textContent==='Recomeçar'},cacaerro:()=>$('.cf',l)?.textContent==='Recomeçar',simulador:()=>toques>2,ideias:()=>P[L.banco?'_l_'+L.banco:'_l']?.length>0,...Object.fromEntries(['ramos','pagina','chaves','diagnostico','ensaio','roteiro'].map(t=>[t,()=>!!l.dataset.fim]))}[L.tipo];
   const ve=()=>{toques++;setTimeout(()=>{if(FIM?.())etapa(a,'s3')})};l.addEventListener(L.tipo==='simulador'?'change':'click',ve);
   $('#docs')?.addEventListener('click',e=>{if(e.target.closest('.ab')?.getAttribute('aria-expanded')==='true')etapa(a,'s6')});
   // exercício: conta quando houve tentativa e correção
@@ -57,10 +57,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viva&&viva.bt.getAt
 document.addEventListener('click',e=>{if(viva&&viva.bt.isConnected&&!e.target.closest('.tri')&&e.target.isConnected)viva.abre(false)});
 
 /* ---------- tela "Meu progresso" ---------- */
-function progresso(conta){const r=resumo(),t=C.trilhas[P._t];
+// fecho: o que falta para o certificado, vindo de paginas.js: [feito, o quê, situação, link, texto do link]
+function progresso(conta,fecho=[]){const r=resumo(),t=C.trilhas[P._t];
   app.innerHTML=`<div class="cab w"><section><div style="display:block"><h1>Meu progresso</h1><p>${r.aulas} de ${r.total} aulas concluídas, ${r.pct}% do curso.${conta?'':' O progresso existe só neste navegador.'}</p><div style="max-width:720px;margin-top:16px">${fitaGeral()}</div></div></section></div>
   ${conta?`<div class="sup w"><section>${conta}</section></div>`:''}
   <div class="w"><section>${t?`<h2>Sua trilha: ${E(t[0])}</h2><p style="margin-top:8px">${quantas({aulas:t[2].map(acha)})}</p>${mapa(t[2].map(acha))}<div style="height:44px"></div>`:''}${AS.map((x,i)=>`<h2${i?' style="margin-top:44px"':''}>${E(x.nome)}</h2><p style="margin-top:8px">${quantas(x)}.${i?'':' Cada pedaço da fita é uma etapa da aula, da teoria à prática.'}</p>${mapa(x.aulas)}`).join('')}
-  <h2 style="margin-top:44px">Desafio final</h2><p style="margin-top:8px">${P._d!=null?`Seu recorde é ${P._d} de ${P._dn||C.desafio.length}.`:`${C.desafio.length} situações reais, misturando tudo.`}</p><div class="fim" style="margin-top:14px"><a class="bt" href="#desafio">${P._d!=null?'Tentar de novo':'Fazer o desafio'}</a></div></section></div>`}
+  <h2 style="margin-top:44px">Para fechar</h2><ul class="cer" style="margin-top:14px">${fecho.map(x=>`<li class="${x[0]?'ok':''}"><b>${x[0]?'✓':'○'}</b><div><h3>${E(x[1])}</h3><p>${E(x[2])}</p></div>${x[0]||x[3]==='#progresso'?'':`<a class="bt" href="${x[3]}">${E(x[4])}</a>`}</li>`).join('')}</ul><div class="fim"><a class="bt${fecho.every(x=>x[0])?' pri':''}" href="#certificado">Ver o certificado</a></div></section></div>`}
 return{passos,feita,conta,resumo,antiga,trilhaDe,fita,fitaGeral,mapa,estado,barra,liga,etapa,progresso,AS,quantas,selo,depois,nomeEt,
   marca:()=>viva?.a&&$('.tri')&&viva.marca(),pinta:()=>$('.tri')&&viva?.pinta(),solta:()=>{viva=null}}};

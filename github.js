@@ -76,15 +76,15 @@ quadro:{t:"Organizar, conversar e entregar",cab:["Recurso","Use para","No plano 
 ["Gists","Mandar um trecho por link","Sim. O “secreto” abre para quem tiver o link"],
 ["Releases","Entregar uma versão com notas","Sim"]]},
 quadro2:{t:"Automatizar, publicar e proteger",cab:["Recurso","Use para","No plano Free"],lin:[
-["Actions","Testar, publicar e avisar sozinho","Grátis em público. Em privado, US$ 12 de uso por mês"],
+["Actions","Testar, publicar e avisar sozinho","Grátis em público. Em privado, {gh-actions} de uso por mês"],
 ["Pages","Publicar um site","Só de repositório público"],
 ["Codespaces","Programar pelo navegador","60 horas por mês na máquina de 2 núcleos"],
-["Packages","Guardar pacotes e imagens","500 MB"],
+["Packages","Guardar pacotes e imagens","Grátis em público. Em privado, 500 MB"],
 ["Dependabot","Trocar peças com falha","Sim"],
 ["Caça a senhas","Achar e barrar senha no código","Em repositório público"],
 ["Code scanning","Procurar falhas no código","Em repositório público"],
 ["Rulesets e CODEOWNERS","Exigir revisão","Só em repositório público"],
-["Organizations","Equipes e permissões da empresa","Sim, com menos controles nos privados"]],nota:"Plano Free, conferido em 24/12/2026. Os planos Pro e Team liberam wiki, Pages, regras e CODEOWNERS em repositório privado. Uma tarefa de 10 minutos na máquina Linux comum gasta US$ 0,06 do crédito."},
+["Organizations","Equipes e permissões da empresa","Sim, com menos controles nos privados"]],nota:"Plano Free. Os números com data e fonte estão em “Preços e limites”. Os planos Pro e Team liberam wiki, Pages, regras e CODEOWNERS em repositório privado. Uma tarefa de 10 minutos na máquina Linux comum gasta US$ 0,06 do crédito."},
 etapas:{t:"Um repositório bem montado",lin:[
 ["Escreva o README","O que é, quem cuida, como rodar e como pedir ajuda.","10 min"],
 ["Crie os modelos","Um formulário de issue e um texto de pull request. Os dois estão no documento desta aula.","5 min"],
@@ -182,10 +182,10 @@ gabarito:"Issue: “Relatório de vendas abre com acentos trocados no Excel”.\
 fonte:[["Conector do GitHub","https://claude.com/docs/connectors/github"],["Claude Code na nuvem","https://code.claude.com/docs/en/web-quickstart"],ACT,SHIP,["Os comandos /ship e /steward","https://code.claude.com/docs/en/ship-command"],["Agentes de terceiros no GitHub","https://docs.github.com/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents"]]},
 
 {id:"github-ideias",icone:"parafusos",nome:"O que fazer com GitHub e Claude",min:16,
-resumo:"Oito casos reais e 36 pedidos prontos, de quem nunca programou a quem cuida de sistemas.",
-objetivos:["Ver o que empresas de verdade fazem","Achar três usos para o seu trabalho","Saber quando o GitHub não é o lugar"],
+resumo:"Oito situações de exemplo e 36 pedidos prontos, de quem nunca programou a quem cuida de sistemas.",
+objetivos:["Ver oito usos, da norma interna ao sistema","Achar três usos para o seu trabalho","Saber quando o GitHub não é o lugar"],
 pontos:[
-["Não é só para programador","O próprio GitHub usa o mesmo fluxo para políticas, documentação e plano de produto. Todo texto que muda e precisa de aprovação combina com ele."],
+["Não é só para programador","Norma interna, manual, tabela de preços e texto de site usam o mesmo fluxo. Todo texto que muda e precisa de aprovação combina com ele."],
 ["Texto simples rende mais","Markdown, CSV e HTML mostram a mudança linha por linha. Word e Excel também podem ser guardados, mas a comparação na tela não aparece."],
 ["Um assunto por pedido","“Corrija o rodapé” vira um PR de cinco linhas, que alguém revisa em dois minutos. “Melhore o site” vira 400 linhas que ninguém lê."],
 ["Comece lendo","Os primeiros pedidos só perguntam. Depois ele escreve em uma branch. Automático, só o que já deu certo várias vezes."],
@@ -193,15 +193,15 @@ pontos:[
 ["O que não guardar","Senha, dado de cliente, documento pessoal, extrato, contrato assinado. Nem em repositório privado: o histórico não esquece."],
 ["Limite de gasto","Uma tarefa agendada por hora gasta 24 vezes por dia. Defina o limite no GitHub e no Claude antes de ligar."],
 ["O nome é o seu","O que o Claude faz pela sua conta aparece como feito por você. Leia antes de juntar."]],
-quadro:{t:"Casos reais, contados por quem usa",cab:["Quem","O que faz","A ideia para copiar"],lin:[
-["GitHub","Revisa políticas do site, documentação e plano de produto por pull request","Aprovar texto com histórico"],
-["Doctolib, saúde digital","Agentes com Claude Code no Actions abrem 10% dos pull requests, a partir de um chamado","Começar por documentação e testes"],
-["T-Mobile, telefonia","Claude revisa o código novo, e 70% dos problemas críticos aparecem na primeira revisão","Revisar antes da pessoa, e não no lugar dela"],
-["Capitec, banco","Claude lê todo commit antes da revisão humana e devolve pelo menos metade","Escrever o padrão da casa para ele cobrar"],
-["TrueNAS, armazenamento","A revisão achou um defeito antigo, ao lado do código que mudou","Pedir que olhe em volta da mudança"],
-["Anthropic, engenharia","Antes, 16% dos pull requests recebiam comentário relevante. Com o Code Review, 54%","Medir antes e depois"],
-["Anthropic, jurídico","Um advogado que não programa montou um telefone que indica o advogado certo","Deixar a área criar o próprio protótipo"],
-["Este curso","O site sai do GitHub Pages, e cada atualização é um commit explicado. E-mails e senhas ficam de fora","Publicar material de treinamento"]],nota:"Relatos publicados pelas empresas, pelo GitHub e pela Anthropic até dezembro de 2026. São histórias escolhidas por quem vende: valem como inspiração, e não como promessa."},
+quadro:{t:"Oito situações para copiar",cab:["Quem","O que faz","A ideia para copiar"],lin:[
+["Distribuidora Girassol, normas internas","As 22 normas mudam por pull request, com quem propôs e quem aprovou","Aprovar texto com histórico"],
+["Clínica Vida Leve, site","Um chamado de “trocar o horário” vira um pull request pequeno, aberto pelo Claude","Começar por textos e documentação"],
+["Escola Horizonte, aplicativo","Claude lê o código novo primeiro, e a pessoa decide depois","Revisar antes da pessoa, e não no lugar dela"],
+["Cooperativa Boa Safra, sistemas","Cada mudança é conferida contra o padrão escrito no CLAUDE.md","Escrever o padrão da casa para ele cobrar"],
+["Móveis Cedro, integração","A revisão olha os arquivos vizinhos e acha um defeito antigo","Pedir que olhe em volta da mudança"],
+["Entregas Rota Certa, tecnologia","A equipe anota quantos defeitos chegam ao cliente antes e depois da revisão automática","Medir antes e depois"],
+["Jurídico da Girassol","Quem nunca programou monta uma página que indica com quem falar","Deixar a área criar o próprio protótipo"],
+["Este curso","O site sai do GitHub Pages, e cada atualização é um commit explicado. E-mails e senhas ficam de fora","Publicar material de treinamento"]],nota:"As empresas são inventadas para o curso, menos a última linha. Valem como ideia, e não como promessa de resultado."},
 erro:["Guardar tudo no GitHub porque é grátis","Planilha viva, com dez pessoas digitando, fica melhor no Excel, no Google Planilhas ou em um sistema. O GitHub brilha quando a mudança é proposta, revisada e aprovada."],
 caso:{s:"Você cuida das normas internas da Girassol, empresa fictícia. São 22 documentos em Word, e a auditoria pede para provar quem aprovou cada mudança.",p:[
 ["Teste com um","Converta esta norma do Word para Markdown, sem mudar nenhuma palavra. Mantenha a numeração dos itens e as tabelas.\n\nNo fim, liste o que não coube no formato, como imagens e comentários, para eu decidir.\n\n[anexe o arquivo]","Um documento mostra os problemas antes de converter os 22."],
@@ -220,7 +220,7 @@ ex:{t:"Vale a pena no GitHub?",s:"Sua empresa quer pôr quatro coisas no GitHub:
 tarefa:["Diga, para cada uma, se vai ou não vai, e por quê.","Para a que vai, descreva o fluxo em uma frase.","Para a que não vai, sugira o lugar."],
 criterios:["A tabela de preços vai: muda pouco e pede aprovação","O cadastro não vai: dado pessoal","Os textos do site vão","A escala não vai: muda toda hora, por muita gente","Cada recusa vem com um lugar melhor"],
 gabarito:"Tabela de preços: vai, em CSV. Quem cuida propõe em um PR, a diretoria aprova, e o site lê o arquivo. O repositório é privado se o preço não for público.\nCadastro de clientes: não vai. São dados pessoais, e o histórico não esquece. Fica no sistema de vendas.\nTextos do site: vão. Uma branch por texto, revisão de uma pessoa, publicação automática.\nEscala: não vai. Muda várias vezes por dia, pelo celular. Fica em uma planilha compartilhada."},
-fonte:[["Doctolib e o Claude Code","https://claude.com/customers/doctolib"],["T-Mobile e o Claude","https://claude.com/customers/t-mobile"],["Capitec e o Claude","https://claude.com/customers/capitec"],["Code Review: números da Anthropic e o caso TrueNAS","https://claude.com/resources/articles/code-review"],["Como o jurídico da Anthropic usa o Claude","https://claude.com/resources/articles/how-anthropic-uses-claude-legal"],["O fluxo do GitHub","https://docs.github.com/get-started/using-github/github-flow"]]});
+fonte:[ACT,["Revisão de código com o Claude","https://code.claude.com/docs/en/code-review"],["O fluxo do GitHub","https://docs.github.com/get-started/using-github/github-flow"],["Sobre pull requests","https://docs.github.com/pull-requests/get-started/about-pull-requests"]]});
 
 // ---------- 36 pedidos prontos: [título, onde pedir (0 conversa, 1 Claude Code, 2 no próprio GitHub), usa, pedido]
 C.bancos.github={graus:["Na conversa","No Claude Code","No GitHub"],rot:"Onde pedir",intro:"Escolha uma área, leia os pedidos e marque até três para testar. Troque o que está entre colchetes.",dica:"Comece pelos que só leem. Os que escrevem devem passar por uma branch e por um pull request.",areas:[

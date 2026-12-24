@@ -116,11 +116,11 @@ pontos:[
 ["Anexos","Lê .docx e .xlsx sem abrir. PDF você precisa anexar no painel."],
 ["Os quatro conversam","Com os arquivos abertos, o assunto do e-mail segue para o Word, os números saem do Excel e o gráfico entra no PowerPoint, sem copiar e colar."],
 ["O que fica de fora","No suplemento: Gmail ou Yahoo dentro do Outlook, caixa compartilhada e celular. E ele não abre nem cria arquivos: abra você antes."]],
-quadro:{t:"Suplemento, conector ou Cowork?",cab:["Situação","Use","Por quê"],lin:[
+quadro:{t:"Suplemento, conector ou pasta?",cab:["Situação","Use","Por quê"],lin:[
 ["O arquivo está aberto, e você quer mexer nele","Suplemento do Office","Trabalha no próprio arquivo, com você olhando"],
 ["Você não lembra onde está o documento","Conector do Microsoft 365","Procura no SharePoint, no OneDrive, no e-mail e no Teams"],
 ["Conta pessoal do Outlook.com ou Hotmail","Conector, na conversa","Liga e-mail e OneDrive sem depender de administrador"],
-["São 40 arquivos em uma pasta","Cowork","Trabalha na pasta inteira e entrega o resultado"],
+["São 40 arquivos em uma pasta","Tarefa na pasta, no app de computador","Trabalha na pasta inteira e entrega o resultado"],
 ["Tem de acontecer sem você pedir","Tarefa agendada ou Duet","Rodam na hora certa e avisam"]],nota:"Em conta de trabalho, o conector precisa da aprovação do administrador do Microsoft Entra. A TI também define o que o Claude pode gravar ou enviar."},
 etapas:{t:"Um pedido, quatro aplicativos",lin:[
 ["Outlook","“Resuma este pedido de proposta e liste o que o cliente quer, com prazo.”","2 min"],
@@ -172,22 +172,22 @@ quadro:{t:"Doze rotinas e o melhor lugar para cada uma",cab:["Rotina","O que voc
 ["Ata de reunião","Transcrição ou anotações","Conversa ou Word"],
 ["Ofício e comunicado","Objetivo, público e data","Word, no papel timbrado"],
 ["Comparar cotações","As propostas em PDF","Conversa, com tabela"],
-["Vencimento de contratos","A pasta de contratos","Cowork"],
+["Vencimento de contratos","A pasta de contratos","Tarefa na pasta, no computador"],
 ["Conferir reembolso","Relatório, recibos e a política","Conversa ou Excel"],
 ["Organizar viagem","Datas, limite e preferências","Conversa, com pesquisa"],
 ["Controle de patrimônio","A lista e as fotos das etiquetas","Excel"],
-["Renomear e separar arquivos","A pasta e a regra do nome","Cowork"],
+["Renomear e separar arquivos","A pasta e a regra do nome","Tarefa na pasta, no computador"],
 ["Caixa de entrada","Quem é prioridade","Outlook"],
 ["Manual da função","Você explicando em voz alta","Conversa, depois Word"],
 ["Lembrete que se repete","O dia e a fonte","Tarefa agendada ou Duet"],
 ["Formulário em site do governo ou de fornecedor","Os dados e o limite","Claude no Chrome, com você olhando"]]},
-quadro2:{t:"Resultados que empresas contaram",cab:["Quem","Antes","Depois"],lin:[
-["Miro, acompanhamento de projetos na sexta","Mais de 90 minutos","Cerca de 10 minutos"],
-["World Wide Technology, cotações simples","20 a 30 minutos cada","Cerca de 5, com uma pessoa revisando"],
-["Jamf, comunicação de uma política nova","2 a 3 dias úteis","Cerca de 4 horas"],
-["MVB Bank, conferência em empréstimos","6 horas","30 minutos, com uma pessoa revisando"],
-["Advantage Solutions, montagem da previsão","10 horas","Menos de 30 minutos"],
-["Cyera, triagem do canal interno","5 a 6 horas por dia","Cerca de 30 minutos"]],nota:"Números publicados pelas empresas e pela Anthropic até dezembro de 2026. São os casos que deram certo: meça o seu antes e depois."},
+quadro2:{t:"Meça assim: a semana da Girassol",cab:["Rotina","Antes","Depois, já com a conferência"],lin:[
+["Ata da reunião de segunda","50 minutos","15 minutos"],
+["Comparar três cotações","1 h 30","25 minutos"],
+["Conferir 40 reembolsos","3 horas","50 minutos"],
+["Comunicado de uma regra nova","2 dias, com idas e voltas","4 horas"],
+["Vencimentos de contratos, por mês","2 horas","20 minutos"],
+["Triagem da caixa do setor, por dia","1 hora","20 minutos"]],nota:"Números inventados para mostrar o formato da medição. Cronometre o seu trabalho por duas semanas antes e duas depois, e conte a conferência no tempo do depois."},
 etapas:{t:"Uma rotina nova por semana",lin:[
 ["Segunda: escolha","Anote tudo o que fez hoje e marque o que se repete.","10 min"],
 ["Terça: faça junto","Dê a fonte, peça o resultado e compare com o seu jeito.","20 min"],
@@ -213,7 +213,7 @@ ex:{t:"Da reunião à cobrança",s:"Anotações da reunião de segunda, na Giras
 tarefa:["Separe decisões, tarefas e assuntos em aberto.","Aponte o que falta para cada tarefa ter dono e prazo.","Escreva a mensagem que vai para o grupo, em até oito linhas."],
 criterios:["Uniforme aparece como assunto em aberto, e não como decisão","A porta do galpão fica sem dono, e isso é apontado","O teto de R$ 80 por pessoa entra como decisão","O total da festa é calculado: até R$ 2.000","A mensagem pede os nomes e prazos que faltam"],
 gabarito:"Decisões: trocar o fornecedor de copa, depois de três cotações. Confraternização no dia 18, com teto de R$ 80 por pessoa, até R$ 2.000 para 25.\nTarefas: terceira cotação da copa (Renata, sem prazo). Restaurante para 25 pessoas (sem dono, até sexta). Consertar a porta do galpão (sem dono e sem prazo).\nEm aberto: uniforme novo, para a próxima reunião.\nMensagem: “Pessoal, da reunião de segunda: vamos trocar o fornecedor de copa. Renata, consegue a terceira cotação até quando? Confraternização no dia 18, até R$ 80 por pessoa. Quem fecha o restaurante até sexta? A porta do galpão voltou a emperrar. Quem liga para o conserto hoje? Uniforme fica para a próxima reunião.”"},
-fonte:[["Jamf e o Claude","https://claude.com/customers/jamf"],["World Wide Technology e o Claude","https://claude.com/customers/world-wide-technology"],["MVB Bank e o Claude","https://claude.com/customers/mvb-bank"],["Advantage Solutions e o Claude","https://claude.com/customers/advantage-solutions"],["Cyera e o Claude","https://claude.com/customers/cyera"],["Miro e o Claude","https://claude.com/customers/miro-qa"],["LGPD: a lei brasileira de proteção de dados","https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"]]},
+fonte:[["Projetos no Claude","https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"],["Skills no Claude","https://support.claude.com/en/articles/12512180-use-skills-in-claude"],["Tarefas agendadas","https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"],VISAO,["LGPD: a lei brasileira de proteção de dados","https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"]]},
 
 {id:"duet-escritorio",icone:"campainha",nome:"Claude Duet no Office e no administrativo",min:20,
 resumo:"O colega que vigia prazos, prepara a reunião e deixa o documento quase pronto, enquanto você cuida do resto.",
@@ -316,7 +316,7 @@ C.bancos.office={graus:["No Excel","No Word","No PowerPoint","No Outlook"],rot:"
 ["Última leitura do e-mail",3,"o rascunho aberto","Antes de eu enviar: o destinatário está certo, a data existe, prometi algo que não devia, citei um anexo que não está aqui?"]]]]};
 
 // ---------- 48 pedidos administrativos: [título, onde fazer, usa, pedido]
-C.bancos.administrativo={graus:["Na conversa","No Office","No Cowork","No Duet"],rot:"Onde fazer",intro:"Escolha uma área, leia os pedidos e marque até três para testar. Troque o que está entre colchetes.",dica:"Teste cada um com um caso que você já resolveu. Assim você sabe qual é a resposta certa.",areas:[
+C.bancos.administrativo={graus:["Na conversa","No Office","Em uma pasta","No Duet"],rot:"Onde fazer",intro:"Escolha uma área, leia os pedidos e marque até três para testar. Troque o que está entre colchetes.",dica:"Teste cada um com um caso que você já resolveu. Assim você sabe qual é a resposta certa.",areas:[
 ["Reuniões e atas",[
 ["Ata que se cumpre",0,"a transcrição ou as anotações","Transforme estas anotações em ata: decisões, tarefas com dono e prazo, assuntos em aberto. Se faltar dono ou prazo, escreva “definir”. Não transforme opinião em decisão. [cole]"],
 ["Pauta que cabe na hora",0,"a lista de assuntos","Tenho 45 minutos e estes assuntos: [liste]. Monte a pauta com tempo para cada um. Diga quais podem virar mensagem em vez de reunião."],

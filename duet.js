@@ -2,7 +2,7 @@
 // Fatos conferidos em 24/12/2026 em support.claude.com e claude.com. Carregue depois de curso.js e antes de bonus.js.
 // Mantenha os "id" das aulas e a primeira opção de cada pergunta como a correta.
 {const C=window.CURSO;
-const AJUDA=["Guia oficial do Claude Duet","https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"],SEG=["Segurança, privacidade e proteção no Duet","https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"],LANC=["Apresentação do Claude Duet, com casos reais","https://claude.com/resources/articles/claude-duet"],DEZ=["O que mudou em dezembro de 2026","https://claude.com/resources/articles/claude-duet-waitlist-lifted"];
+const AJUDA=["Guia oficial do Claude Duet","https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"],SEG=["Segurança, privacidade e proteção no Duet","https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"],LANC=["Apresentação do Claude Duet","https://claude.com/resources/articles/claude-duet"],DEZ=["O que mudou em dezembro de 2026","https://claude.com/resources/articles/claude-duet-waitlist-lifted"];
 
 C.aulas.push(
 {id:"duet",icone:"serrote",nome:"Conheça o Claude Duet",min:14,
@@ -13,7 +13,7 @@ pontos:[
 ["Ele tem o próprio computador","O trabalho acontece em um computador na nuvem, com navegador próprio. Você pode fechar o aplicativo e desligar o notebook."],
 ["Ele já conhece você","Memória, skills e conectores da sua conta Claude valem desde a primeira mensagem. Desligou um aplicativo em um, desligou no outro."],
 ["Uma conversa e vários canais","A conversa principal é uma só. Crie canais para separar assuntos, como Vendas ou Mudança. A memória é a mesma em todos."],
-["Quem pode usar","Planos Pro, Max, Ultra e Team, sem lista de espera, em 153 países. O Brasil está na lista. Portugal, ainda não. O plano gratuito não tem Duet, e no Enterprise a empresa precisa pedir acesso. É preciso ter 18 anos ou mais."],
+["Quem pode usar","Planos Pro, Max, Ultra e Team, sem lista de espera, em {duet-paises} países. O Brasil está na lista. Portugal, ainda não. O plano gratuito não tem Duet, e no Enterprise a empresa precisa pedir acesso. É preciso ter 18 anos ou mais."],
 ["Onde instalar","iPhone, Android e Mac com chip da Apple e macOS 26.5 ou mais novo. No Windows e nos outros Macs, use o navegador, em claude.ai/duet."],
 ["Quanto custa","Nada além do plano. Ele divide o limite com o resto do Claude. O resumo da manhã e as verificações contam no limite semanal, e não no de cinco horas."],
 ["O que ele não faz","Não telefona nem manda mensagem de texto para outras pessoas. E pode demorar a ver algo urgente, porque confere os aplicativos a cada poucas horas."]],
@@ -105,7 +105,7 @@ gabarito:"“Toda segunda, às 7h, procure no meu e-mail clientes que escreveram
 fonte:[AJUDA,DEZ,["Limites de uso, incluindo o Duet","https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"]]},
 
 {id:"duet-ideias",icone:"cinto",nome:"O que pedir ao Duet",min:18,
-resumo:"Oito casos reais e 48 pedidos prontos, de vendas a casa, para adaptar hoje.",
+resumo:"Oito situações de exemplo e 48 pedidos prontos, de vendas a casa, para adaptar hoje.",
 objetivos:["Reconhecer um bom trabalho para o Duet","Subir de avisar para preparar e para fazer","Sair com três pedidos seus, prontos para testar"],
 pontos:[
 ["Avisar","Ele observa e conta. “Quais clientes estão sem resposta?” Se errar, você perde um minuto. Comece sempre aqui."],
@@ -116,15 +116,15 @@ pontos:[
 ["Peça o objetivo","“Quero chegar à reunião sabendo se renovo o contrato” rende mais que uma lista de dez passos. Diga também a fonte e o limite."],
 ["Site sem conector","Fornecedor, prefeitura, sistema antigo: ele pode usar o próprio navegador. Quando o site pede senha, você digita no formulário do Duet."],
 ["Onde ele ainda é fraco","No lançamento, a Anthropic avisou que tarefas pessoais, como comprar passagens, não são o ponto forte. O Duet foi feito para o trabalho."]],
-quadro:{t:"Casos reais, contados pela Anthropic",cab:["Quem","O que o Duet fez","A ideia para copiar"],lin:[
-["Jess Provencher, dona da imobiliária Pro Homes","Avisou, sem ninguém pedir, que uma visita a imóvel estava no dia errado da agenda","Conferir a agenda contra os e-mails"],
-["Amin Ebrahimi, dono dos restaurantes Shahs of Kabob, com cerca de 110 funcionários","Ajuda na contabilidade, no atendimento e no marketing, e repassou as faturas loja por loja","Uma unidade por vez, sempre no mesmo formato"],
-["Mya Dalton, estrategista de marca","Preparou uma ligação com possível cliente e viu que ela caía logo antes do voo","Pedir o preparo e os conflitos juntos"],
-["Sidharth Uberoi, do jurídico da Rillet","Põe contratos e negociações em ordem de prioridade","Pedir a ordem, e não só a lista"],
-["Gazi Ruhel, da engenharia de sistemas da Snyk","Retoma pendências que se perdiam e junta o contexto das reuniões","Listar toda semana o que ficou sem retorno"],
-["Mike Gresham, da adoção de IA na Pave","Trocou tarefas agendadas, painéis e bancos de dados por um lugar só","Juntar em um resumo o que hoje está em cinco telas"],
-["Chelsea Larsson, da Anthropic","Entrega a lista antes de ficar com os filhos e recebe um relatório à noite","Delegar ao sair e ler na volta"],
-["Boris Cherny, da Anthropic","Dita a lista de tarefas enquanto caminha","Usar a voz longe da mesa"]],nota:"Relatos publicados pela Anthropic em outubro e dezembro de 2026. Foram escolhidos por quem vende o produto: valem como inspiração, e não como prova de resultado."},
+quadro:{t:"Oito situações para copiar",cab:["Quem","O que o Duet faz","A ideia para copiar"],lin:[
+["Imobiliária Casa Clara","Avisa, sem ninguém pedir, que uma visita a imóvel está no dia errado da agenda","Conferir a agenda contra os e-mails"],
+["Restaurantes Fogão de Lenha, seis lojas","Separa as faturas loja por loja e aponta a que não chegou","Uma unidade por vez, sempre no mesmo formato"],
+["Estúdio Traço, de marcas","Prepara a ligação com um possível cliente e vê que ela cai logo antes do voo","Pedir o preparo e os conflitos juntos"],
+["Jurídico da Girassol","Põe os contratos da semana em ordem de prioridade, com o motivo","Pedir a ordem, e não só a lista"],
+["Suporte da Girassol","Toda sexta, lista os chamados que ficaram sem retorno","Listar toda semana o que ficou parado"],
+["Escola Horizonte","Junta em um resumo o que a secretaria via em cinco telas","Trocar cinco consultas por uma mensagem"],
+["Lia, que trabalha de casa","Entrega a lista antes de buscar os filhos e lê o relatório à noite","Delegar ao sair e ler na volta"],
+["Caio, representante comercial","Dita a lista de tarefas enquanto caminha entre dois clientes","Usar a voz longe da mesa"]],nota:"Empresas e pessoas inventadas para o curso, em situações que o Duet atende segundo o guia oficial. Valem como ideia, e não como promessa de resultado."},
 erro:["Ligar 48 pedidos de uma vez","Escolha um, use por uma semana e só depois some outro. Três pedidos que você confere valem mais que trinta que ninguém lê."],
 caso:{s:"A Distribuidora Girassol, empresa fictícia do curso, perde clientes por demora na resposta. Você vai subir os três degraus, uma semana em cada um.",p:[
 ["Semana 1: avisar","Todo dia útil, às 8h, veja no e-mail os clientes sem resposta há mais de um dia útil. Liste nome, assunto e há quantos dias esperam.\n\nNão escreva para ninguém.","Confira a lista por cinco dias. Faltou alguém? Sobrou alguém?"],
@@ -134,7 +134,7 @@ lab:{tipo:"ideias",titulo:"Monte a sua lista de testes"},
 quiz:[
 ["Qual é o melhor primeiro pedido ao Duet?",["Avisar quais clientes estão sem resposta","Responder sozinho a todos os clientes","Cuidar das vendas durante o mês inteiro"],"É frequente, fácil de conferir, e um erro não custa nada."],
 ["Qual destes trabalhos combina com o Duet?",["Cruzar agenda e e-mails atrás de conflitos","Traduzir um parágrafo que você colou agora","Reagir em segundos à queda de um site"],"Junta dois aplicativos e se repete. A tradução cabe na conversa, e a queda do site pede um alerta próprio."],
-["No caso da Jess, o que o Duet percebeu sem ninguém pedir?",["Uma visita marcada no dia errado","Um contrato sem uma das assinaturas","Um imóvel com o preço desatualizado"],"Ele comparou o que estava combinado com o que estava na agenda."],
+["No exemplo da imobiliária, o que o Duet percebeu sem ninguém pedir?",["Uma visita marcada no dia errado","Um contrato sem uma das assinaturas","Um imóvel com o preço desatualizado"],"Ele comparou o que estava combinado com o que estava na agenda."],
 ["Os avisos acertaram por duas semanas. Qual é o próximo degrau?",["Pedir também os rascunhos, para revisar","Liberar o envio de qualquer mensagem","Parar de ler os avisos, já que ele acerta"],"Avisar, preparar, fazer. Um degrau de cada vez."],
 ["O fornecedor só tem um site com senha, sem conector. O que o Duet pode fazer?",["Usar o navegador dele, e você digita a senha","Nada, porque sem conector ele não trabalha","Telefonar ao fornecedor e pedir os dados"],"Ele navega pelo site, e a senha vai em um formulário separado da conversa. Alguns sites podem bloquear."]],
 pratica:"No laboratório, escolha três pedidos e copie a lista. Ponha o primeiro no Duet hoje, no degrau “avisar”. Só some o segundo daqui a uma semana.",

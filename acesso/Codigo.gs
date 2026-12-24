@@ -1,5 +1,5 @@
 /**
- * OFICINA DE CLAUDE: acesso por e-mail e acompanhamento do progresso.
+ * IA DO ZERO AO ESPECIALISTA: entrada por e-mail e acompanhamento do progresso.
  *
  * Este código mora dentro de uma planilha do Google, na conta de quem administra o curso.
  * A planilha guarda quem pode entrar e o progresso de cada pessoa. O passo a passo está em acesso/LEIA.md.
@@ -13,13 +13,14 @@ const ABAS = {
   progresso: { nome: 'Progresso', cab: ['E-mail', 'Nome', 'Curso feito', 'Aulas concluídas', 'Última aula', 'Desafio final', 'Primeiro acesso', 'Último acesso', 'Dados (não mexa)'] },
   config: { nome: 'Configurações', cab: ['Opção', 'Valor', 'O que faz'] }
 };
+const CURSO = 'IA do Zero ao Especialista';
 const OP_CODIGO = 'Pedir código por e-mail';
 const DIAS_ALUNO = 90, DIAS_ADM = 7;
 
 /* ================= instalação ================= */
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Oficina de Claude')
+  SpreadsheetApp.getUi().createMenu(CURSO)
     .addItem('Preparar ou conferir a planilha', 'preparar')
     .addItem('Desconectar todo mundo', 'desconectarTodos')
     .addToUi();
@@ -48,7 +49,7 @@ function preparar() {
     }
     if (k === 'config') {
       s.setColumnWidth(1, 220).setColumnWidth(3, 620);
-      s.getRange(2, 1, 1, 3).setValues([[OP_CODIGO, 'não', 'Com "sim", cada pessoa confirma um código de 6 números recebido por e-mail. O painel do administrador sempre pede código.']]);
+      s.getRange(2, 1, 1, 3).setValues([[OP_CODIGO, 'sim', 'Com "sim", cada pessoa confirma um código de 6 números recebido por e-mail. Com "não", basta digitar um e-mail da lista. O painel do administrador sempre pede código.']]);
       s.getRange('B2').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['sim', 'não'], true).build());
     }
   });
@@ -58,20 +59,20 @@ function preparar() {
   }
   segredo_();
   MailApp.getRemainingDailyQuota(); // faz o Google pedir agora a permissão de enviar o código
-  pl.toast('Pronto. Falta implantar como app da Web: veja o guia.', 'Oficina de Claude', 10);
+  pl.toast('Pronto. Falta implantar como app da Web: veja o guia.', CURSO, 10);
 }
 
 /** Troca a chave das entradas: todo mundo precisa informar o e-mail de novo. O progresso continua. */
 function desconectarTodos() {
   PropertiesService.getScriptProperties().deleteProperty('SEGREDO');
   segredo_();
-  SpreadsheetApp.getActiveSpreadsheet().toast('Todos vão precisar entrar de novo.', 'Oficina de Claude', 8);
+  SpreadsheetApp.getActiveSpreadsheet().toast('Todos vão precisar entrar de novo.', CURSO, 8);
 }
 
 /* ================= porta de entrada ================= */
 
 function doGet() {
-  return ContentService.createTextOutput('Oficina de Claude: o serviço de acesso está no ar.');
+  return ContentService.createTextOutput(CURSO + ': o serviço de acesso está no ar.');
 }
 
 function doPost(e) {
@@ -245,9 +246,10 @@ function painel_() {
   lista.sort(function (a, b) { return (b.ultimo || 0) - (a.ultimo || 0) || (a.nome || a.email).localeCompare(b.nome || b.email); });
   return { pessoas: lista, conf: { codigo: pedeCodigo_() }, cota: MailApp.getRemainingDailyQuota(), planilha: SpreadsheetApp.getActiveSpreadsheet().getUrl() };
 }
+/** Só deixa de pedir código quando a opção diz "não". Linha apagada ou valor estranho vale "sim". */
 function pedeCodigo_() {
   const l = linhas_('config').filter(function (x) { return String(x[0]) === OP_CODIGO; })[0];
-  return !!l && String(l[1]).trim().toLowerCase() === 'sim';
+  return !l || !/^n[ãa]o$/.test(String(l[1]).trim().toLowerCase());
 }
 
 /* ================= progresso ================= */
@@ -294,6 +296,11 @@ function pacote_(x) {
   if (inteiro(x.t, 50)) r.t = x.t;
   if (typeof x.u === 'string' && id.test(x.u)) r.u = x.u;
   if (inteiro(x.tt, 2000)) r.tt = x.tt;
+  // projeto final: só as cinco notas, quem avaliou e o dia. O texto do projeto não sai do navegador
+  const p = x.pj;
+  if (p && Array.isArray(p.n) && p.n.length === 5 && p.n.every(function (v) { return inteiro(v, 3); })) {
+    r.pj = { n: p.n, por: ['eu', 'claude', 'pessoa'].indexOf(p.por) < 0 ? 'eu' : p.por, em: typeof p.em === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.em) ? p.em : '' };
+  }
   return r;
 }
 /** Junta o que já estava salvo com o que chegou. Notas e etapas nunca diminuem, mesmo com dois aparelhos. */
@@ -305,6 +312,8 @@ function juntar_(a, b) {
     Object.keys(x.s).forEach(function (k) { r.s[k] = (r.s[k] || []).concat(x.s[k]).filter(function (q, i, v) { return v.indexOf(q) === i; }); });
   });
   if (a.dn && (!b.dn || a.d / a.dn > b.d / b.dn)) { r.d = a.d; r.dn = a.dn; }
+  const soma = function (p) { return p ? p.n.reduce(function (t, v) { return t + v; }, 0) : -1; };
+  if (a.pj || b.pj) r.pj = soma(a.pj) > soma(b.pj) ? a.pj : b.pj;
   return r;
 }
 
@@ -345,7 +354,7 @@ function enviarCodigo_(p) {
     return cod;
   });
   MailApp.sendEmail({
-    to: p.email, name: 'Oficina de Claude', subject: codigo + ' é o seu código da Oficina de Claude',
+    to: p.email, name: CURSO, subject: codigo + ' é o seu código do curso ' + CURSO,
     body: 'Olá' + (p.nome ? ', ' + p.nome : '') + '!\n\nSeu código para entrar no curso é ' + codigo + '.\nEle vale por 10 minutos.\n\nSe você não pediu, ignore esta mensagem e não passe o código a ninguém.'
   });
 }

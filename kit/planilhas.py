@@ -149,6 +149,7 @@ for nome,abas in W.items():
     out[nome]=r
 aqui=os.path.dirname(os.path.abspath(__file__))
 open(aqui+"/../planilhas.js","w").write("// Gerado por kit/planilhas.py. Não edite à mão.\nwindow.PLANILHAS="+json.dumps(out,ensure_ascii=False,separators=(",",":"))+";\n")
+subprocess.run(["node",aqui+"/conferir.js","--selar","planilhas"],check=True)  # registra em selos.json que as planilhas estão em dia
 for k,a in out.items():
     print("==",k)
     for s in a:

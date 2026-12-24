@@ -26,7 +26,7 @@ let baixa=null;const libs={};
 const traz=(u,g)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=()=>window[g]?ok(window[g]):no(new Error('biblioteca'));s.onerror=()=>{s.remove();no(new Error('biblioteca'))};document.head.append(s)});
 const lib=(u,g)=>libs[u]||(libs[u]=traz('https://cdn.jsdelivr.net/npm/'+u,g).catch(()=>traz('https://unpkg.com/'+u,g)).catch(e=>{delete libs[u];throw e}));
 const NFX={m:'"R$" #,##0.00;[Red]-"R$" #,##0.00',d:'dd/mm/yyyy',p:'0.0%',i:'#,##0',n:'#,##0.0'};
-async function xlsx(id){const J=await lib('exceljs@4.4.0/dist/exceljs.min.js','ExcelJS'),wb=new J.Workbook();wb.creator='Oficina de Claude';wb.calcProperties.fullCalcOnLoad=true;
+async function xlsx(id){const J=await lib('exceljs@4.4.0/dist/exceljs.min.js','ExcelJS'),wb=new J.Workbook();wb.creator=window.MARCA.curso;wb.calcProperties.fullCalcOnLoad=true;
   for(const a of X[id]){const w=wb.addWorksheet(a.n,{views:[{state:'frozen',ySplit:3}]});
     a.larg.forEach((l,j)=>w.getColumn(j+1).width=l+2);w.getCell('A1').value=a.t;w.getCell('A1').font={bold:true,size:16};w.getCell('A2').value=a.o;w.getCell('A2').font={italic:true,color:{argb:'FF5D584B'}};
     a.cab.forEach((c,j)=>{const k=w.getCell(3,j+1);k.value=c;k.font={bold:true,color:{argb:'FFFFFFFF'}};k.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1B1A17'}};k.alignment={wrapText:true,vertical:'middle'}});
@@ -35,7 +35,7 @@ async function xlsx(id){const J=await lib('exceljs@4.4.0/dist/exceljs.min.js','E
     const u=a.lin.length+3;for(const j in a.lista||{})for(let r=4;r<=u+60;r++)w.getCell(r,+j+1).dataValidation={type:'list',allowBlank:true,formulae:['"'+a.lista[j].join(',')+'"']};
     if(a.al){const q=col(a.al[0]);w.addConditionalFormatting({ref:`${q}4:${q}${u}`,rules:[{type:'expression',priority:1,formulae:[`AND(${q}4<>"${a.al[1]}",${q}4<>"")`],style:{font:{bold:true,color:{argb:'FF9C1C0A'}},fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFFD9D2'}}}}]})}}
   return new Blob([await wb.xlsx.writeBuffer()])}
-async function docx(id){const d=D[id],W=await lib('docx@9.5.1/dist/index.iife.js','docx'),{Paragraph:Pa,TextRun:T,HeadingLevel:H,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle}=W;
+async function docx(id){const d=typeof id==='string'?D[id]:id,W=await lib('docx@9.5.1/dist/index.iife.js','docx'),{Paragraph:Pa,TextRun:T,HeadingLevel:H,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle}=W;
   const larg=9026,borda={style:BorderStyle.SINGLE,size:4,color:'B9B19B'},cel=(t,w,k)=>new TableCell({width:{size:w,type:WidthType.DXA},margins:{top:70,bottom:70,left:110,right:110},shading:k?{type:ShadingType.CLEAR,fill:'1B1A17',color:'auto'}:undefined,children:[new Pa({children:[new T({text:String(t),bold:k,color:k?'FFFFFF':undefined})]})]});
   let ln=0;const ch=[new Pa({heading:H.TITLE,children:[new T(d.t)]}),new Pa({spacing:{after:200},children:[new T({text:d.r,italics:true})]})];
   for(const b of d.b){if(b[0]==='h')ch.push(new Pa({heading:H.HEADING_1,children:[new T(b[1])]}));else if(b[0]==='p')ch.push(new Pa({spacing:{after:120},children:[new T(b[1])]}));
@@ -43,7 +43,7 @@ async function docx(id){const d=D[id],W=await lib('docx@9.5.1/dist/index.iife.js
     else if(b[0]==='c')b[1].forEach(x=>ch.push(new Pa({indent:{left:400,hanging:400},spacing:{after:80},children:[new T('☐  '+x)]})));
     else if(b[0]==='t'){const n=b[1].length,ws=larguras(b,larg);ch.push(new Table({width:{size:larg,type:WidthType.DXA},columnWidths:ws,borders:{top:borda,bottom:borda,left:borda,right:borda,insideHorizontal:borda,insideVertical:borda},rows:[new TableRow({tableHeader:true,children:b[1].map((x,j)=>cel(x,ws[j],true))}),...b[2].map(l=>new TableRow({cantSplit:true,children:Array.from({length:n},(_,j)=>cel(l[j]??'',ws[j]))}))]}),new Pa(''))}
     else if(b[0]==='m')ch.push(new Pa({heading:H.HEADING_2,keepNext:true,children:[new T(b[1])]}),new Pa({spacing:{after:200},shading:{type:ShadingType.CLEAR,fill:'FFF3CC',color:'auto'},children:b[2].split('\n').map((x,i)=>new T({text:x,break:i?1:0}))}))}
-  const doc=new W.Document({creator:'Oficina de Claude',title:d.t,styles:{default:{document:{run:{font:'Calibri',size:22,language:{value:'pt-BR'}}},title:{run:{size:40,bold:true,font:'Calibri'},paragraph:{spacing:{after:100}}},heading1:{run:{size:28,bold:true,color:'9C1C0A',font:'Calibri'},paragraph:{spacing:{before:280,after:100},keepNext:true}},heading2:{run:{size:24,bold:true,color:'1B1A17',font:'Calibri'},paragraph:{spacing:{before:200,after:60}}}}},numbering:{config:[{reference:'num',levels:[{level:0,format:'decimal',text:'%1.',alignment:'left',style:{paragraph:{indent:{left:500,hanging:360}}}}]}]},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1300,bottom:1300,left:1440,right:1440}}},children:ch}]});
+  const doc=new W.Document({creator:window.MARCA.curso,title:d.t,styles:{default:{document:{run:{font:'Calibri',size:22,language:{value:'pt-BR'}}},title:{run:{size:40,bold:true,font:'Calibri'},paragraph:{spacing:{after:100}}},heading1:{run:{size:28,bold:true,color:'9C1C0A',font:'Calibri'},paragraph:{spacing:{before:280,after:100},keepNext:true}},heading2:{run:{size:24,bold:true,color:'1B1A17',font:'Calibri'},paragraph:{spacing:{before:200,after:60}}}}},numbering:{config:[{reference:'num',levels:[{level:0,format:'decimal',text:'%1.',alignment:'left',style:{paragraph:{indent:{left:500,hanging:360}}}}]}]},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1300,bottom:1300,left:1440,right:1440}}},children:ch}]});
   return W.Packer.toBlob(doc)}
 const larguras=(b,t)=>{const m=b[1].map((c,j)=>Math.min(46,Math.max(String(c).length,...b[2].map(l=>String(l[j]??'').length),7))),s=m.reduce((a,x)=>a+Math.sqrt(x),0),w=m.map(x=>Math.floor(Math.sqrt(x)/s*t));w[0]+=t-w.reduce((a,x)=>a+x,0);return w};
 // dentro do Claude, quem salva é o visualizador; fora dele, o próprio navegador
@@ -54,9 +54,21 @@ let ia=null;const mostraIa=()=>$$('.ia').forEach(b=>b.hidden=!ia);
 if(window.claude?.use){claude.use('downloads').then(n=>{baixa=n;mostraBx()}).catch(()=>{});claude.use('sample').then(n=>{ia=n;mostraIa()}).catch(()=>{})}
 const ERR={declined:'Tudo bem, nada foi salvo.',rate_limited:'Há outro pedido aberto. Espere um pouco e tente de novo.',host_unavailable:'Este aplicativo não salva arquivos. Abra o curso no navegador do computador.'};
 async function baixar(b,id,av){const d=D[id],v=b.textContent;b.disabled=true;b.textContent='Montando o arquivo…';av.textContent='';
-  try{const dado=d.tipo==='planilha'?await xlsx(id):d.tipo==='codigo'?d.cod:await docx(id);await salvaArq(d.tipo==='codigo'&&!/\.md$/.test(d.arq)?d.arq+'.txt':d.arq,dado);av.textContent='Arquivo pronto. '+(d.tipo==='planilha'?'Os dados são fictícios: troque pelos seus.':'Adapte antes de usar.')}
+  try{const dado=d.tipo==='planilha'?await xlsx(id):d.tipo==='codigo'?d.cod:await docx(id);await salvaArq(d.tipo==='codigo'&&!/\.md$/.test(d.arq)?d.arq+'.txt':d.arq,dado);av.textContent='Arquivo pronto. '+(d.tipo==='planilha'?'Os dados são fictícios: troque pelos seus.':d.tipo==='codigo'&&!/\.md$/.test(d.arq)?'Tire o “.txt” do fim do nome antes de usar.':'Adapte antes de usar.')}
   catch(e){av.textContent=ERR[e?.code]||'Não foi possível gerar o arquivo aqui. Use “Copiar pedido”: o Claude monta o mesmo arquivo para você.';if(['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable','extension_not_enabled'].includes(e?.code)){baixa=null;mostraBx()}}
   b.disabled=false;b.textContent=v}
+// documento montado na hora, fora da biblioteca (projeto final)
+const erroArq=(e,outro)=>ERR[e?.code]||outro;
+async function baixarDoc(b,d,av){const v=b.textContent;b.disabled=true;b.textContent='Montando o arquivo…';av.textContent='';
+  try{await salvaArq(d.arq,await docx(d));av.textContent='Arquivo pronto.'}catch(e){av.textContent=erroArq(e,'Não foi possível gerar o arquivo aqui. Use “Copiar o projeto” e cole em um documento.')}
+  b.disabled=false;b.textContent=v}
+// pergunta ao Claude dentro da página: bi=botão, co=caixa com .cxt e .pa, av=aviso, ped=()=>pedido ou null, fim=(texto)=>...
+function pedeIa({bi,co,av,ped,lendo,fim}){let ctl=null;$('.pa',co).onclick=()=>ctl?.abort();
+  bi.onclick=async()=>{const t=ia&&ped();if(!t)return;ctl=new AbortController();const o=$('.cxt',co);bi.disabled=true;co.hidden=false;$('.pa',co).hidden=false;o.textContent=lendo;av.textContent='';
+    try{const r=await ia(t,{signal:ctl.signal,onText:({text})=>{o.textContent=text}});o.textContent=r.text;if(r.truncated)av.textContent='A resposta foi cortada. Tente com um texto mais curto.';else fim?.(r.text)}
+    catch(e){o.textContent=e?.text||'';co.hidden=!e?.text;const c=e?.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ia=null;mostraIa();av.textContent='O Claude não está disponível aqui dentro. Copie o pedido e cole em uma conversa.'}else if(c!=='cancelled')av.textContent=c==='rate_limited'?'Você chegou ao limite de uso por agora. Tente mais tarde ou copie o pedido.':'A resposta não veio. Tente de novo ou copie o pedido.'}
+    $('.pa',co).hidden=true;bi.disabled=false};
+  mostraIa()}
 
 /* ---------- leitor de documentos ---------- */
 const TIPO={planilha:'Planilha',documento:'Documento',codigo:'Código'};
@@ -92,12 +104,7 @@ function exercicio(el,a){const x=a.ex,Z=P._x||(P._x={}),g=Z[a.id]||(Z[a.id]={});
   $('.cc',el).onclick=e=>{if(vazio())return;av.textContent='Cole em uma conversa com o Claude.';copia(e.target,ped())};
   const ga=$('.ga',el),gb=$('.gab',el);ga.onclick=()=>{gb.hidden=!gb.hidden;ga.setAttribute('aria-expanded',!gb.hidden);ga.textContent=gb.hidden?'Já tentei: ver a resposta modelo':'Esconder a resposta modelo'};
   const ck=$$('.gab input',el),nt=()=>{const n=ck.filter(c=>c.checked).length;$('.nt',el).textContent=n?`${n} de ${ck.length} critérios. ${n===ck.length?'Resposta completa.':'Volte ao texto e tente incluir o que falta.'}`:''};ck.forEach((c,i)=>{c.checked=!!g.k?.includes(i);c.onchange=()=>{g.k=ck.flatMap((q,j)=>q.checked?[j]:[]);guarda();nt()}});nt();
-  const bi=$('.ia',el),co=$('.cor',el);let ctl=null;$('.pa',co).onclick=()=>ctl?.abort();
-  bi.onclick=async()=>{if(vazio()||!ia)return;ctl=new AbortController();const o=$('.cxt',co);bi.disabled=true;co.hidden=false;$('.pa',co).hidden=false;o.textContent='Lendo a sua resposta…';av.textContent='';
-    try{const r=await ia(ped(),{signal:ctl.signal,onText:({text})=>{o.textContent=text}});o.textContent=r.text;if(r.truncated)av.textContent='A correção foi cortada. Tente com uma resposta mais curta.'}
-    catch(e){o.textContent=e?.text||'';co.hidden=!e?.text;const c=e?.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ia=null;mostraIa();av.textContent='A correção pelo Claude não está disponível aqui. Use “Copiar pedido de correção”.'}else if(c!=='cancelled')av.textContent=c==='rate_limited'?'Você chegou ao limite de uso por agora. Tente mais tarde ou copie o pedido.':'A correção não veio. Tente de novo ou copie o pedido.'}
-    $('.pa',co).hidden=true;bi.disabled=false};
-  mostraIa()}
+  pedeIa({bi:$('.ia',el),co:$('.cor',el),av,ped:()=>vazio()?null:ped(),lendo:'Lendo a sua resposta…'})}
 
 /* ---------- laboratório: caça ao erro ---------- */
 lab.cacaerro=(L,e)=>{const m=new Set(),n=Object.keys(L.erros).length,cs=`--c:${L.cab.length===4?'42px minmax(0,1fr) 74px 74px;--f:14px':L.cab.map((_,j)=>j===1||L.cab.length===3&&!j?'minmax(0,1.7fr)':'minmax(0,1fr)').join(' ')};--g:${L.cab.map((_,j)=>j===1||L.cab.length===3&&!j?'minmax(0,1.7fr)':'minmax(0,1fr)').join(' ')}`;
@@ -192,4 +199,4 @@ lab.ramos=(L,e)=>{const V='38,90',X='4,29',N='42,90';let h,ar,br,k,viu;
 
 function glossario(){app.innerHTML=faixa('Glossário',`${C.glossario.length} palavras do curso, explicadas em uma frase.`)+`<div class="w"><section><label for="bg"><b>Procurar</b></label><br><input id="bg" type="search" placeholder="Ex.: token, hook, conciliação"><dl class="gl"></dl></section></div>`;
   const G=[...C.glossario].sort((a,b)=>a[0].localeCompare(b[0],'pt')),d=()=>{const q=nm($('#bg').value.trim());$('.gl').innerHTML=G.filter(g=>nm(g[0]+' '+g[1]).includes(q)).map(g=>`<div><dt>${E(g[0])}</dt><dd>${E(g[1])} <a href="#aula-${g[2]}">${E(nome(g[2]))}</a></dd></div>`).join('')||'<p>Essa palavra ainda não está aqui. Pergunte ao Claude: “explique em uma frase, com um exemplo do meu trabalho”.</p>'};$('#bg').oninput=d;d()}
-return{doc,exercicio,biblioteca,glossario,tab,_t:{ptf,tsv,pedido,xlsx,docx,le,M,texto}}};
+return{doc,exercicio,biblioteca,glossario,tab,podeBaixar,baixarDoc,salvaArq,erroArq,pedeIa,_t:{ptf,tsv,pedido,xlsx,docx,le,M,texto}}};

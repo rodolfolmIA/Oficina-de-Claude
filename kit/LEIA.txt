@@ -1,43 +1,73 @@
-COMO REFAZER OS VÍDEOS DA OFICINA DE CLAUDE
+COMO MANTER EM DIA O CURSO IA DO ZERO AO ESPECIALISTA
 
-Arquivos
-  roteiros.js  texto da narração e das cenas de cada vídeo (é o que se edita)
-  palco.txt    palco animado das cenas; salve como palco.html
-  gerar.js     grava os MP4, as capas e o ../videos.js
-  voz.txt      narração em português; salve como voz.py
-  planilhas.txt  dados e fórmulas das seis planilhas; salve como planilhas.py. Ela grava o ../planilhas.js
+Mudou alguma coisa? O caminho é este
+  1. Mude no lugar certo:
+     nome, subtítulo, aviso, personagem ou endereço    ../marca.js
+     modelo, preço, plano, limite ou prazo             ../fatos.js, com a data nova em "visto"
+     fala ou cena de um vídeo                          roteiros.js
+     palavra lida errado na narração                   pronuncia.json
+     texto de aula, documento ou exercício             o arquivo da aula (lista no fim)
+     números de uma planilha                           planilhas.py
+  2. Dentro de kit/, rode:  node conferir.js
+     Ele lista cada vídeo, capa, planilha e texto que ficou para trás e dá o comando para refazer.
+  3. Refaça o que ele listou e rode de novo, até aparecer "Tudo em dia".
 
-Preparação
-  1. Baixe a página inteira para uma pasta: index.html, curso.js, duet.js, github.js,
-     escritorio.js, bonus.js, docs.js,
-     planilhas.js, extras.js, videos.js, v/ e kit/.
-  2. Tenha Node com Playwright, ffmpeg e Python 3.
-  3. pip install kokoro-onnx soundfile numpy
-  4. Baixe kokoro-v1.0.onnx e voices-v1.0.bin em
-     github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+O selo dos vídeos
+  Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
+  Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
+  O palco.html entra em todos: mudou uma linha dele, os 80 vídeos ficam para refazer.
+  Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
+  vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
+  Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
 
-Dentro de kit/
-  python voz.py PASTA_MODELOS PASTA_AUDIO 0 1      narração de todos
-  SO=modelos-teoria python voz.py PASTA_MODELOS PASTA_AUDIO 0 1   só os vídeos citados
-  SO=modelos-teoria node gerar.js PASTA_AUDIO ../v  só os vídeos citados
-  node gerar.js indice PASTA_AUDIO                  refaz ../videos.js (depois de voz.py; vídeo sem áudio novo mantém o tempo antigo)
+Outras perguntas que o conferidor responde
+  node conferir.js --fato modelos      onde um fato aparece: aulas, vídeos, quizzes e documentos
+  node conferir.js --onde "Girassol"   onde um texto aparece
 
-Onde fica cada coisa
-  curso.js    as 13 aulas principais, o guia e o desafio
-  duet.js     as 4 aulas do Claude Duet, os 48 pedidos e os 3 documentos delas
-  github.js   as 4 aulas de GitHub, os 36 pedidos e os 4 documentos delas
+Gravar vídeos
+  Preparação, uma vez:
+    1. Node com Playwright, ffmpeg e Python 3.
+    2. pip install kokoro-onnx soundfile numpy
+    3. Baixe kokoro-v1.0.onnx e voices-v1.0.bin em
+       github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+  Dentro de kit/:
+    SO=modelos-teoria python voz.py PASTA_MODELOS PASTA_AUDIO    narração. Sem SO=, grava todos
+    SO=modelos-teoria node gerar.js PASTA_AUDIO                  imagem e capa. Sem SO=, grava todos
+    node gerar.js indice PASTA_AUDIO                             atualiza selos.json e ../videos.js. Sempre no fim
+    python voz.py fonemas "frase"                                mostra como uma frase vai ser lida
+  Planilhas (precisa de openpyxl e do LibreOffice):
+    python planilhas.py PASTA_TEMPORARIA                         calcula, grava ../planilhas.js e registra o selo
+
+Arquivos do kit
+  roteiros.js     fala e cenas dos vídeos. É o que se edita
+  pronuncia.json  como nomes em inglês e siglas são lidos
+  palco.html      palco animado das cenas
+  voz.py          narração
+  gerar.js        vídeos, capas e índice
+  planilhas.py    dados e fórmulas das planilhas
+  conferir.js     conferidor
+  selos.json      selos. Gerado, não se edita
+  base.js         o que os programas têm em comum
+  Se você baixou o kit pela página do Claude, palco, voz e planilhas vêm como .txt.
+  Salve como palco.html, voz.py e planilhas.py. Baixe também os arquivos da página, com a mesma organização.
+
+Onde fica cada aula
+  curso.js       as 13 aulas principais, o guia e o desafio
+  duet.js        as 4 aulas do Claude Duet, os 48 pedidos e os 3 documentos delas
+  github.js      as 4 aulas de GitHub, os 36 pedidos e os 4 documentos delas
+  seguranca.js   as 5 aulas de Segurança, os laboratórios e os 6 documentos delas
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
-  bonus.js    as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
-  docs.js     os documentos e códigos da biblioteca
-  extras.js   leitor de documentos, geração de Excel e Word, exercícios e simuladores
+  bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
+  docs.js        os documentos e códigos da biblioteca
+  paginas.js     Preços e limites, projeto final, certificado, privacidade e sobre
+  labs.js        os laboratórios de Segurança
 
 Regras
-  - Os números dos vídeos, das aulas e das planilhas são os mesmos. Mudou um, confira os três.
-  - Em perguntas de vídeo, a primeira opção é a correta.
-  - Nome em inglês pronunciado errado: corrija em FON, dentro de voz.py.
-  - Mudou preço ou versão de modelo? Refaça modelos-teoria e modelos-exemplo.
-  - A planilha treino-excel tem cinco erros de propósito. Mudou um valor? Confira a aba Gabarito, a aula office-excel e o vídeo office-excel-exemplo.
-  - Mudou plano, limite ou porta de entrada do GitHub? Confira github.js e os vídeos github-recursos-teoria e github-claude-teoria.
-  - Mudou plano ou recurso do Claude no Office? Confira escritorio.js e os vídeos office-excel-teoria e office-outlook-teoria.
-  - O título de cada pedido pronto é o que fica salvo na lista da pessoa. Não troque sem necessidade.
-  - Mudou plano, país ou regra do Duet? Confira duet.js e os vídeos duet-teoria e duet-seguranca-teoria.
+  - Vídeo não fala preço, plano nem versão de modelo. Isso fica em fatos.js, com data, na página "Preços e limites".
+  - Os casos são inventados. Empresa real não entra em caso. A lista do que não pode aparecer está em ../marca.js.
+  - Nos textos, escreva {curso}, {teoria} e {exemplo} no lugar dos nomes.
+  - Os números dos vídeos, das aulas e das planilhas são os mesmos. Mudou um, confira os três com --onde.
+  - Em perguntas de vídeo e de quiz, a primeira opção é a correta. A página embaralha.
+  - Não troque o identificador de uma aula, nem o título de um pedido pronto: o progresso das pessoas depende deles.
+  - A planilha treino-excel tem cinco erros de propósito. Mudou um valor? Confira a aba Gabarito, a aula office-excel
+    e o vídeo office-excel-exemplo.

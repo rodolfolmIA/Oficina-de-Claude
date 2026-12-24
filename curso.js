@@ -2,11 +2,11 @@
 // Mantenha os "id" das aulas: o progresso salvo depende deles.
 // Em quiz, desafio e perguntas de vídeo, a PRIMEIRA opção é a correta (a página embaralha).
 window.CURSO = {
-  "verificado": "23/12/2026",
+  "verificado": "24/12/2026",
   "novidades": [
     [
       "23/12/2026",
-      "Segunda edição: aula sobre Opus 5.6, Fable 5.2 e esforço; 27 videoaulas narradas; caso prático com pedidos prontos em toda aula; 65 perguntas de quiz e um desafio final."
+      "Segunda edição: aula sobre {opus}, {fable} e esforço; 27 videoaulas narradas; caso prático com pedidos prontos em toda aula; 65 perguntas de quiz e um desafio final."
     ],
     ["23/12/2026","Primeira edição: 12 aulas, conferidas com a Claude Academy, que substituiu o site no Skilljar. O catálogo oficial tem 32 cursos."]
   ],
@@ -32,7 +32,7 @@ window.CURSO = {
         ],
         [
           "O que muda entre os planos",
-          "No gratuito há Haiku e Sonnet, memória, skills, conectores e até cinco projetos. Opus, Claude Code e Pesquisa entram nos pagos. Preços mudam: confira a página de planos."
+          "No gratuito há Haiku e Sonnet, memória, skills, conectores e até cinco projetos. Opus, Claude Code e Pesquisa entram nos pagos. Preços e limites mudam: veja a página “Preços e limites”, com data e fonte."
         ]
       ],
       "lab": {
@@ -61,7 +61,7 @@ window.CURSO = {
         [
           "Quais recursos dependem de plano pago?",
           ["Claude Code e Pesquisa","Memória e skills","Conversar em português"],
-          "Memória, skills e conectores já existem no plano gratuito."
+          "Memória, skills e conectores já existem no plano gratuito. A lista completa está em “Preços e limites”."
         ],
         [
           "Qual pergunta tem maior risco de resposta errada?",
@@ -111,29 +111,29 @@ window.CURSO = {
       "icone": "motor",
       "nome": "Opus, Fable e esforço",
       "min": 14,
-      "resumo": "Quando usar cada modelo, quanto custa e por que o esforço vem antes da troca.",
+      "resumo": "Quando usar cada modelo, como comparar custos e por que o esforço vem antes da troca.",
       "objetivos": ["Diferenciar Haiku, Sonnet, Opus e Fable","Usar o esforço antes de trocar de modelo","Calcular o custo por tarefa concluída"],
       "fichas": [
         [
-          "Opus 5.6",
+          "{opus}",
           "O ponto de partida para trabalho",
           [
             ["Lançamento","21/12/2026"],
             ["Melhor em","código longo, documentos, imagens e gráficos densos"],
             ["Acesso","Pro, Max, Ultra, Team e Enterprise. Em empresas, quem administra define os modelos liberados"],
-            ["API, por milhão de tokens","US$ 4 entrada, US$ 20 saída"],
+            ["Preço na API, por milhão de tokens","{api-opus}"],
             ["Contexto na API","1 milhão de tokens"],
             ["Esforço padrão na API","médio"]
           ]
         ],
         [
-          "Fable 5.2",
+          "{fable}",
           "O mais capaz para o público geral",
           [
             ["Lançamento","09/11/2026"],
             ["Melhor em","projetos longos, ambíguos, com muitas etapas"],
             ["Acesso","Max, Ultra e assentos premium: até 50% do limite semanal. Pro e assentos padrão: créditos à parte"],
-            ["API, por milhão de tokens","US$ 8 entrada, US$ 40 saída"],
+            ["Preço na API, por milhão de tokens","{api-fable}"],
             ["Contexto na API","1 milhão de tokens"],
             ["Esforço padrão na API","alto"]
           ]
@@ -158,12 +158,12 @@ window.CURSO = {
         ],
         [
           "Compare o custo da tarefa pronta",
-          "Fable custa o dobro do Opus por token. Se ele acerta de primeira onde o Opus precisa de três tentativas, sai mais barato."
+          "O Fable custa mais por token. Mas, se ele acerta de primeira onde o Opus precisa de três tentativas, pode sair mais barato. Conte até o trabalho ficar pronto."
         ],
-        ["Haiku tem preço em dois degraus","Até 100 mil tokens por pedido, US$ 0,10 de entrada e US$ 0,50 de saída por milhão. Acima disso, US$ 0,50 e US$ 2,50. Para textos enormes, refaça a conta."],
+        ["O preço muda, a escada não","Valores e limites mudam várias vezes por ano. Eles ficam em uma página só do curso, “Preços e limites”, com data e fonte. A ordem da escada continua valendo."],
         [
           "E o Mythos?",
-          "O Mythos 5.2 tem as especificações do Fable 5.2, mas só organizações verificadas pela Anthropic têm acesso. Você não precisa dele para este curso."
+          "O {mythos} tem as especificações do {fable}, mas só organizações verificadas pela Anthropic têm acesso. Você não precisa dele para este curso."
         ]
       ],
       "erro": [
@@ -222,9 +222,9 @@ window.CURSO = {
           "Agora é capacidade. E, ao trocar de modelo, o esforço volta ao padrão."
         ],
         [
-          "Uma tarefa custa US$ 1,20 no Opus e US$ 2,40 no Fable. O Opus precisou de três tentativas; o Fable, de uma. Qual saiu mais barato?",
-          ["Fable: US$ 2,40 contra US$ 3,60","Opus: US$ 1,20 contra US$ 2,40","Empate"],
-          "3 × 1,20 = 3,60. Conte o custo da tarefa pronta."
+          "Suponha que uma tentativa custe R$ 6 no Opus e R$ 12 no Fable. O Opus precisou de três tentativas; o Fable, de uma. Qual saiu mais barato?",
+          ["Fable: R$ 12 contra R$ 18","Opus: R$ 6 contra R$ 12","Empate"],
+          "3 × 6 = 18. Conte o custo da tarefa pronta."
         ],
         [
           "Qual pedido aproveita melhor o Fable?",
@@ -236,7 +236,7 @@ window.CURSO = {
           "Ele rende mais com intenção e critério do que com um roteiro passo a passo."
         ],
         [
-          "Você assina o Pro e quer usar o Fable 5.2. O que esperar?",
+          "Você assina o Pro e quer usar o {fable}. O que esperar?",
           ["Pagar com créditos de uso, fora do limite do plano","Usar sem limite, porque já está incluído no plano","Não há como: o Fable exige um plano de empresa"],
           "No Max e no Ultra ele vem incluído, até metade do limite semanal."
         ]
@@ -345,42 +345,45 @@ window.CURSO = {
       "icone": "esquadro",
       "nome": "Usar com juízo",
       "min": 12,
-      "resumo": "Os 4 Ds da fluência em IA: delegar, descrever, discernir e responder pelo resultado.",
+      "resumo": "Os cinco passos da bancada: riscar, separar, provar, medir e assinar.",
       "pontos": [
+        ["1. Riscar","Antes de cortar, o marceneiro risca a madeira. Antes de pedir, escreva para que serve, quem vai usar e como você saberá que ficou pronto. Duas linhas bastam."],
+        ["2. Separar","Faça três montes: o que vai para o Claude, o que fica com você e o que não pode sair da empresa. Demissão, diagnóstico e pedido de desculpas ficam com gente."],
+        ["3. Provar","Encaixe uma peça antes de montar o móvel. Rode com três linhas, uma página ou um cliente. Na amostra, o erro custa um minuto. No lote inteiro, custa a tarde."],
+        ["4. Medir","Confira o que tem consequência: número, nome, data, citação e promessa. E procure o que falta. Quanto maior o estrago possível, maior a régua."],
+        ["5. Assinar","Quem entrega responde. Diga quando a IA ajudou, guarde de onde saiu cada dado e só ponha o seu nome no que você defenderia em uma reunião."],
+        ["Quanto mais ele age, mais curto o passo","Uma sugestão você lê e pronto. Um rascunho você revisa. Quando o Claude age por você, prove em uma cópia, com pouco acesso, antes de deixar repetir."],
         [
-          "Três jeitos de trabalhar junto",
-          "Automação: a IA executa. Ampliação: vocês pensam juntos. Agência: a IA age por você com alguma autonomia. Quanto mais autonomia, mais cuidado com limites."
-        ],
-        ["Cuide dos dados","Antes de colar documentos de clientes ou da empresa, veja a regra do lugar onde você trabalha. Remova o que não for necessário."],
-        [
-          "Conversa anônima",
-          "O modo incognito não vai para o histórico nem para a memória e não é usado em treinamento. Mesmo assim, é guardado por 30 dias por padrão."
+          "Modo incógnito",
+          "A conversa não vai para o histórico nem para a memória e não é usado em treinamento. Mesmo assim, é guardado por 30 dias por padrão."
         ]
       ],
       "lab": {
         "tipo": "classifica",
-        "titulo": "Qual D está em jogo?",
-        "cats": ["Delegação","Descrição","Discernimento","Diligência"],
+        "titulo": "Em que passo da bancada você está?",
+        "cats": ["Riscar","Separar","Provar","Medir","Assinar"],
         "itens": [
-          ["Decidir que a conversa de demissão será feita por você, não por um texto da IA",0,"Você escolheu o que não delegar."],
-          ["Colar dois relatórios antigos para mostrar o formato esperado",1,"Você está explicando o que quer."],
-          ["Perceber que o resumo ignorou a cláusula mais importante",2,"Você avaliou o resultado com senso crítico."],
-          ["Contar ao cliente que a tradução foi feita com IA e revisada por você",3,"Transparência e responsabilidade."]
+          ["Escrever “uma página, para a diretoria, decisão às 16h” antes de pedir",0,"Você disse para que serve e como fica pronto."],
+          ["Decidir que a conversa de demissão será feita por você, e não por um texto da IA",1,"O que depende de gente fica com gente."],
+          ["Tirar nome e CPF da planilha antes de anexar",1,"O dado que não foi enviado não vaza."],
+          ["Traduzir uma página do manual antes de mandar as outras 299",2,"Um erro na amostra é barato."],
+          ["Perceber que o resumo pulou a cláusula mais importante",3,"Medir também é notar o que falta."],
+          ["Contar ao cliente que a tradução teve ajuda de IA e foi revisada por você",4,"Você responde pelo trabalho, e às claras."]
         ]
       },
       "quiz": [
         [
           "Quem responde por um relatório feito com o Claude?",
           ["Quem o entregou","O Claude","Ninguém, se houver um aviso"],
-          "Diligência é assinar embaixo do que você usa."
+          "É o quinto passo, assinar: só ponha o seu nome no que você defende."
         ],
         [
-          "Discernimento é:",
-          ["Avaliar criticamente o que a IA devolveu","Escolher quais tarefas entregar para a IA","Escrever o pedido com todos os detalhes"],
-          "É a hora de procurar erros, lacunas e exageros."
+          "Você precisa traduzir um manual de 300 páginas. O que o passo “provar” manda fazer?",
+          ["Traduzir uma página e conferir","Pedir as 300 páginas de uma vez","Ler as 300 páginas antes de pedir"],
+          "A amostra mostra o erro enquanto ele é barato."
         ],
         [
-          "Uma conversa incognito:",
+          "Uma conversa no modo incógnito:",
           ["Não entra no histórico nem na memória","Pode virar conversa normal depois","É apagada no mesmo segundo"],
           "Ela não pode ser convertida, e há retenção padrão de 30 dias."
         ],
@@ -392,15 +395,22 @@ window.CURSO = {
         [
           "Qual tarefa pede a conferência mais rigorosa?",
           ["O cálculo de uma multa em contrato","O rascunho de um convite de aniversário","Uma lista de ideias de nome para um gato"],
-          "O rigor acompanha a consequência do erro."
+          "O rigor acompanha a consequência do erro. É o passo medir."
         ]
       ],
-      "pratica": "Liste cinco tarefas da sua semana. Marque cada uma: faço eu, faço com o Claude ou delego e confiro.",
+      "pratica": "Escolha uma tarefa desta semana e escreva uma linha para cada passo: riscar, separar, provar, medir e assinar. Depois, faça a tarefa seguindo a lista.",
       "fonte": [
-        ["AI Fluency: o framework 4D","https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework"],
-        ["Conversas incognito","https://support.claude.com/en/articles/12260368-use-incognito-chats"]
+        ["Dá para confiar no que a IA diz?","https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you"],
+        ["Chats incógnito","https://support.claude.com/en/articles/12260368-use-incognito-chats"]
       ],
-      "objetivos": ["Decidir o que delegar e o que manter com você","Encontrar erros em textos convincentes","Usar IA com transparência"],
+      "quadro": {"t":"A bancada em uma tabela","cab":["Passo","A pergunta que você faz","Sinal de que você pulou"],"lin":[
+        ["Riscar","Para que serve, e como sei que ficou pronto?","Você pede “melhora isto” três vezes"],
+        ["Separar","O que vai, o que fica e o que não pode sair?","Você cola o arquivo inteiro “para dar contexto”"],
+        ["Provar","Funciona em uma amostra pequena?","Você descobre o erro na linha 300"],
+        ["Medir","Que erro custaria caro aqui?","Você só conferiu a gramática"],
+        ["Assinar","Eu defendo isto com o meu nome?","Você responde “foi a IA que fez”"]],
+        "nota":"O projeto final do curso é avaliado por estes cinco passos."},
+      "objetivos": ["Aplicar os cinco passos em uma tarefa sua","Encontrar erros em textos convincentes","Dizer com clareza quando a IA ajudou"],
       "erro": [
         "Conferir só a gramática",
         "Texto bem escrito passa sensação de verdade. Confira o que tem consequência: números, nomes, datas, citações e promessas. Um único número refeito à mão já revela muito."
@@ -414,7 +424,7 @@ window.CURSO = {
             "O que ficar “sem fonte” sai ou é verificado."
           ],
           ["Exija a conta","Refaça cada porcentagem mostrando a fórmula e os valores usados.","(150 − 120) ÷ 120 = 25%. A conta à mostra denuncia o erro."],
-          ["Procure o que falta","Que pergunta difícil a diretoria faria e este relatório não responde?","Discernimento também é notar a ausência."]
+          ["Procure o que falta","Que pergunta difícil a diretoria faria e este relatório não responde?","Medir também é notar a ausência."]
         ]
       }
     },
@@ -429,7 +439,7 @@ window.CURSO = {
         ["Instruções curtas e concretas","Diga quem é o público, o tom e o que nunca fazer. Revise quando se pegar corrigindo a mesma coisa duas vezes."],
         [
           "Os limites da memória",
-          "A memória geral fica fora dos projetos: cada projeto pode construir a própria. Conversas incognito não usam nem alimentam memória."
+          "A memória geral fica fora dos projetos: cada projeto pode construir a própria. Conversas no modo incógnito não usam nem alimentam memória."
         ]
       ],
       "lab": {
@@ -847,7 +857,7 @@ window.CURSO = {
           "Modo de voz",
           "Toque no ícone de onda sonora. Dá para alternar entre voz e texto na mesma conversa. No plano gratuito, usa um aplicativo conectado."
         ],
-        ["Claude Duet","O Claude que vem até você: olha e-mail e agenda, começa tarefas e avisa quando falta uma decisão sua. Para planos Pro, Max, Ultra e Team, em mais de 150 países. Este curso tem quatro aulas só sobre ele."],
+        ["Claude Duet","O Claude que vem até você: olha e-mail e agenda, começa tarefas e avisa quando falta uma decisão sua. Para planos Pro, Max, Ultra e Team, em {duet-paises} países. Este curso tem quatro aulas só sobre ele."],
         ["A regra que resolve","Olhe onde o trabalho está, em uma pasta, um site ou uma conversa da equipe, e abra o Claude ali."]
       ],
       "lab": {
@@ -1101,12 +1111,12 @@ window.CURSO = {
       "min": 15,
       "resumo": "Coloque o Claude dentro dos seus próprios programas.",
       "pontos": [
-        ["Assinatura e API são contas separadas","O plano do aplicativo não paga a API. Ela é cobrada por uso, em tokens, no console da plataforma."],
+        ["Assinatura e API são contas separadas","A API é cobrada por uso, em tokens, no console da plataforma, fora do limite do aplicativo. Max, Ultra e Team ganham um crédito por mês para ela, que você precisa ativar."],
         ["Chave é senha","Nunca coloque a chave na página, no código público ou no chat. Guarde em variável de ambiente no servidor."],
         ["Avalie antes de publicar","Separe exemplos com a resposta esperada e rode sempre que mudar o pedido ou o modelo. São os evals."],
         ["Nem tudo precisa de agente","Se os passos são fixos, escreva o fluxo no código. Use agente quando o caminho muda a cada caso."]
       ],
-      "codigo": "import anthropic\n\ncliente = anthropic.Anthropic()  # usa a credencial do ambiente, nunca escreva a chave aqui\n\nresposta = cliente.messages.create(\n    model=\"claude-opus-5-6\",\n    max_tokens=16000,\n    output_config={\"effort\": \"medium\"},  # low, medium, high, xhigh ou max\n    messages=[{\"role\": \"user\", \"content\": \"Explique MCP em 3 frases.\"}],\n)\n\nif resposta.stop_reason == \"end_turn\":\n    for bloco in resposta.content:\n        if bloco.type == \"text\":\n            print(bloco.text)\nelse:\n    print(\"Parou antes do fim:\", resposta.stop_reason)",
+      "codigo": "import anthropic\n\ncliente = anthropic.Anthropic()  # usa a credencial do ambiente, nunca escreva a chave aqui\n\nresposta = cliente.messages.create(\n    model=\"{id-opus}\",\n    max_tokens=16000,\n    output_config={\"effort\": \"medium\"},  # low, medium, high, xhigh ou max\n    messages=[{\"role\": \"user\", \"content\": \"Explique MCP em 3 frases.\"}],\n)\n\nif resposta.stop_reason == \"end_turn\":\n    for bloco in resposta.content:\n        if bloco.type == \"text\":\n            print(bloco.text)\nelse:\n    print(\"Parou antes do fim:\", resposta.stop_reason)",
       "lab": {
         "tipo": "agente",
         "titulo": "Rode o laço de um agente",
@@ -1246,7 +1256,7 @@ window.CURSO = {
     ],
     [
       "Sua equipe quer que todo relatório siga a mesma estrutura, escrito por qualquer pessoa.",
-      ["Criar uma skill e compartilhar","Mandar um e-mail pedindo capricho","Criar uma conversa incognito"],
+      ["Criar uma skill e compartilhar","Mandar um e-mail pedindo capricho","Criar uma conversa no modo incógnito"],
       "skills",
       "Processo repetível, com o mesmo passo a passo: skill."
     ],
