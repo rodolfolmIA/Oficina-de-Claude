@@ -125,3 +125,4 @@ window.DOCS={
 "controle-de-estoque":{t:"Controle de estoque com ponto de pedido",tipo:"planilha",arq:"controle-de-estoque.xlsx",aula:"estoque",r:"Saldo, aviso de compra, curva ABC e contagem física."},
 "projeto-de-ia":{t:"Projeto de IA: escolha, retorno, riscos e 90 dias",tipo:"planilha",arq:"projeto-de-ia.xlsx",aula:"organizacao",r:"Da lista de ideias à decisão com números."}
 };
+Object.assign(window.DOCS,window.CURSO.docsExtras);

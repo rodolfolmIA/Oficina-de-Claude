@@ -847,7 +847,7 @@ window.CURSO = {
           "Modo de voz",
           "Toque no ícone de onda sonora. Dá para alternar entre voz e texto na mesma conversa. No plano gratuito, usa um aplicativo conectado."
         ],
-        ["Claude Duet","O Claude que vem até você: olha e-mail e agenda, começa tarefas e avisa quando falta uma decisão sua. Para planos Pro, Max, Ultra e Team, em mais de 150 países: veja se a opção aparece na sua conta."],
+        ["Claude Duet","O Claude que vem até você: olha e-mail e agenda, começa tarefas e avisa quando falta uma decisão sua. Para planos Pro, Max, Ultra e Team, em mais de 150 países. Este curso tem quatro aulas só sobre ele."],
         ["A regra que resolve","Olhe onde o trabalho está, em uma pasta, um site ou uma conversa da equipe, e abra o Claude ali."]
       ],
       "lab": {

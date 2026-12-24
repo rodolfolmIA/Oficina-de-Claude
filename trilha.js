@@ -45,7 +45,7 @@ function liga(a){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t'),pn=$('#t
   $$('.et').forEach(e=>e.onclick=cli);if($('#falta'))$('#falta').onclick=cli;
   // laboratório: conta como feito quando o último dele termina
   const L=a.lab2||a.lab,l=$(a.lab2?'#lab2':'#lab');let toques=0;
-  const FIM={classifica:()=>!!$('#pl',l)?.textContent,monta:()=>toques>1,ordena:()=>$('ol',l)?.children.length===L.passos.length,agente:()=>$('.fim button',l)?.textContent==='Rodar de novo',motor:()=>{const b=$('#px',l);return!!b&&!b.parentNode.hidden&&b.textContent==='Recomeçar'},cacaerro:()=>$('.cf',l)?.textContent==='Recomeçar',simulador:()=>toques>2}[L.tipo];
+  const FIM={classifica:()=>!!$('#pl',l)?.textContent,monta:()=>toques>1,ordena:()=>$('ol',l)?.children.length===L.passos.length,agente:()=>$('.fim button',l)?.textContent==='Rodar de novo',motor:()=>{const b=$('#px',l);return!!b&&!b.parentNode.hidden&&b.textContent==='Recomeçar'},cacaerro:()=>$('.cf',l)?.textContent==='Recomeçar',simulador:()=>toques>2,ideias:()=>P._l?.length>0}[L.tipo];
   const ve=()=>{toques++;setTimeout(()=>{if(FIM?.())etapa(a,'s3')})};l.addEventListener(L.tipo==='simulador'?'change':'click',ve);
   $('#docs')?.addEventListener('click',e=>{if(e.target.closest('.ab')?.getAttribute('aria-expanded')==='true')etapa(a,'s6')});
   // exercício: conta quando houve tentativa e correção
