@@ -26,11 +26,11 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 
 ## Como abrir
 
-**No navegador:** pelo link do alto desta página.
+**No navegador:** pelo link do alto desta página. O site pede o e-mail do convite: só entra quem está na lista de quem administra o curso.
 
-**No computador:** baixe o repositório em **Code, Download ZIP**, descompacte e abra o `index.html`. Não precisa instalar nada. A internet é usada só para as fontes e para gerar os arquivos de Excel e Word.
+**No computador:** baixe o repositório em **Code, Download ZIP**, descompacte e abra o `index.html`. Não precisa instalar nada. A internet é usada para conferir o e-mail, para as fontes e para gerar os arquivos de Excel e Word.
 
-**Progresso:** fica no navegador de cada pessoa. Quem administra o curso pode ligar a [entrada por e-mail cadastrado](acesso/LEIA.md), que guarda etapas e notas em uma planilha. O texto dos exercícios continua só no navegador.
+**Progresso:** etapas, aulas marcadas e notas ficam no navegador e em uma planilha de quem administra o curso. O texto dos exercícios continua só no navegador. O guia da [entrada por e-mail cadastrado](acesso/LEIA.md) explica como funciona.
 
 **Curso fechado:** este repositório e o site são públicos. Para só a sua turma entrar, siga o guia da [entrada protegida com o Cloudflare](acesso/CLOUDFLARE.md).
 
@@ -74,7 +74,7 @@ O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **A
 - As pessoas, as empresas e os números dos casos são inventados. A narração usa voz sintética.
 - Preços, planos e regras mudam. O conteúdo foi conferido em 24/12/2026.
 - O certificado é de curso livre. O curso não promete emprego, renda nem certificação oficial, e não substitui orientação contábil, fiscal, jurídica ou de segurança da informação.
-- O código do Google, o da aula e o da entrada por e-mail, foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar.
+- O código do Google que aparece na aula foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar. O código da entrada por e-mail já roda no site.
 
 ## Direitos e créditos
 
