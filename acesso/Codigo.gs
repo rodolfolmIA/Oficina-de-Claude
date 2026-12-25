@@ -28,7 +28,9 @@ function onOpen() {
 
 /** Cria as abas que faltam. Pode rodar de novo: não apaga nada. */
 function preparar() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL); // se alguma permissão ficou desmarcada, o Google pede de novo
   const pl = SpreadsheetApp.getActiveSpreadsheet();
+  PropertiesService.getScriptProperties().setProperty('PLANILHA', pl.getId()); // usada por planilha_()
   Object.keys(ABAS).forEach(function (k) {
     const a = ABAS[k];
     if (pl.getSheetByName(a.nome)) return;
@@ -72,8 +74,15 @@ function desconectarTodos() {
 
 /* ================= porta de entrada ================= */
 
+/** Quem abre o endereço no navegador vê só se está tudo pronto. Nenhum dado das pessoas aparece aqui. */
 function doGet() {
-  return ContentService.createTextOutput(CURSO + ': o serviço de acesso está no ar.');
+  let pronta = false;
+  try {
+    Object.keys(ABAS).forEach(aba_);
+    pronta = pessoas_().some(function (p) { return p.adm; });
+  } catch (x) { console.error(x && x.stack ? x.stack : x); }
+  return ContentService.createTextOutput(CURSO + (pronta ? ': o serviço de acesso está no ar.' :
+    ': o serviço respondeu, mas a planilha ainda não está pronta. No Apps Script, execute a função preparar e marque todas as permissões.'));
 }
 
 function doPost(e) {
@@ -195,8 +204,19 @@ const ACOES = {
 
 /* ================= pessoas ================= */
 
+let aberta = null; // vale só durante uma chamada
+/** A planilha deste código. Quando quem chama é o site, pode não haver planilha "ativa": aí vale a que preparar() anotou. */
+function planilha_() {
+  if (!aberta) aberta = SpreadsheetApp.getActiveSpreadsheet();
+  if (!aberta) {
+    const id = PropertiesService.getScriptProperties().getProperty('PLANILHA');
+    if (!id) throw new Error('Execute a função preparar.');
+    aberta = SpreadsheetApp.openById(id);
+  }
+  return aberta;
+}
 function aba_(k) {
-  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ABAS[k].nome);
+  const s = planilha_().getSheetByName(ABAS[k].nome);
   if (!s) throw new Error('Falta a aba ' + ABAS[k].nome + '. Execute a função preparar.');
   return s;
 }
@@ -245,7 +265,7 @@ function painel_() {
     lista.push({ email: q.email, nome: q.nome, pausado: q.pausado, adm: q.adm, dono: q.dono, primeiro: l ? ms_(l[6]) : null, ultimo: l ? ms_(l[7]) : null, prog: l ? ler_(l[8]) : null });
   });
   lista.sort(function (a, b) { return (b.ultimo || 0) - (a.ultimo || 0) || (a.nome || a.email).localeCompare(b.nome || b.email); });
-  return { pessoas: lista, conf: { codigo: pedeCodigo_() }, cota: MailApp.getRemainingDailyQuota(), planilha: SpreadsheetApp.getActiveSpreadsheet().getUrl() };
+  return { pessoas: lista, conf: { codigo: pedeCodigo_() }, cota: MailApp.getRemainingDailyQuota(), planilha: planilha_().getUrl() };
 }
 /** Só deixa de pedir código quando a opção diz "não". Linha apagada ou valor estranho vale "sim". */
 function pedeCodigo_() {

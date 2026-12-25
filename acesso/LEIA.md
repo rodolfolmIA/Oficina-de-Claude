@@ -24,7 +24,7 @@ Abra [sheets.new](https://sheets.new) nessa conta. Dê um nome, por exemplo **IA
 1. Na barra de cima do Apps Script, escolha a função **preparar** e clique em **Executar**.
 2. O Google pede permissão. Clique em **Revisar permissões** e escolha a sua conta.
 3. Aparece o aviso “O Google não verificou este app”. É o esperado: o app é o código que você acabou de colar, e ele não passou por revisão. Clique em **Avançado** e depois em **Acessar (nome do projeto)**.
-4. Confira as permissões e clique em **Permitir**. O código usa três: planilhas, envio de e-mail (para o código de entrada) e o endereço da sua conta (para saber quem é o administrador).
+4. O Google mostra uma caixa para cada permissão. **Marque todas** e clique em **Continuar** ou **Permitir**. O código usa três: planilhas, envio de e-mail (para o código de entrada) e o endereço da sua conta (para saber quem é o administrador). Se uma ficar desmarcada, execute **preparar** de novo: o Google pede a que faltou.
 
 Volte à planilha. Devem existir as abas **Acessos**, **Progresso** e **Configurações**, com o seu e-mail na primeira.
 
@@ -36,7 +36,7 @@ Volte à planilha. Devem existir as abas **Acessos**, **Progresso** e **Configur
 4. Em **Quem pode acessar**, escolha **Qualquer pessoa**. Não escolha “Qualquer pessoa com Conta do Google”: a entrada deixaria de funcionar.
 5. Clique em **Implantar** e copie o endereço do **App da Web**, que termina em `/exec`.
 
-Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar.*
+Para conferir, abra esse endereço no navegador. Deve aparecer: *IA do Zero ao Especialista: o serviço de acesso está no ar.* Se ele disser que a planilha ainda não está pronta, volte ao passo 3.
 
 ### 5. Ligue o curso ao serviço
 
