@@ -6,7 +6,7 @@
 //   node conferir.js --selar planilhas  registra as planilhas (planilhas.py já faz isso no fim)
 const fs=require('fs'),path=require('path'),b=require('./base.js'),{MARCA,FATOS,R}=b,[,,op,arg]=process.argv;
 globalThis.window=globalThis;
-const carrega=()=>{for(const f of['curso','duet','github','seguranca','escritorio','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);return MARCA.aplica({CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS})};
+const carrega=()=>{for(const f of['curso','duet','github','seguranca','escritorio','dicas','bonus','planilhas','docs'])new Function('window',b.le(f+'.js'))(globalThis);return MARCA.aplica({CURSO:globalThis.CURSO,DOCS:globalThis.DOCS,PLANILHAS:globalThis.PLANILHAS})};
 const pronto=carrega(),C=pronto.CURSO,D=pronto.DOCS,ids=C.aulas.map(a=>a.id);
 const inteira=(s,o='u')=>new RegExp('(?<![\\p{L}\\p{N}_])(?:'+s+')(?![\\p{L}\\p{N}_])',o),lit=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // todo texto do curso, com o lugar onde ele está

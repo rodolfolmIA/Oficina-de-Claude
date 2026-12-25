@@ -15,7 +15,7 @@ Mudou alguma coisa? O caminho é este
 O selo dos vídeos
   Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
   Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
-  O palco.html entra em todos: mudou uma linha dele, os 80 vídeos ficam para refazer.
+  O palco.html entra em todos: mudou uma linha dele, os 83 vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
   A imagem de prévia do link, previa.png, também tem selo.
@@ -62,6 +62,7 @@ Onde fica cada aula
   github.js      as 4 aulas de GitHub, os 36 pedidos e os 4 documentos delas
   seguranca.js   as 5 aulas de Segurança, os laboratórios e os 6 documentos delas
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
+  dicas.js       a aula "Uma parte por vez" e os 2 documentos de dicas
   bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js        os documentos e códigos da biblioteca
   paginas.js     Preços e limites, projeto final, certificado, privacidade e sobre

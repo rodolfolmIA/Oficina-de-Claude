@@ -55,7 +55,7 @@ Abra **https://rodolfolmia.github.io/IA-do-Zero-ao-Especialista/#admin**, inform
 | Para | Faça |
 |---|---|
 | Liberar alguém | No painel, escreva os e-mails, um por linha, e clique em **Liberar acesso**. Depois clique em **Copiar convite** e mande por WhatsApp ou e-mail. O curso não envia o convite sozinho. |
-| Ver o progresso | No painel, cada pessoa tem uma barra, a última aula e o último acesso. **Ver trilha** abre aula por aula. Aula que a pessoa marcou como assistida conta como concluída, e o painel avisa quando falta o quiz. |
+| Ver o progresso | No painel, cada pessoa tem uma barra, a última aula e o último acesso. **Ver trilha** abre aula por aula. Aula que a pessoa marcou como assistida conta como concluída, também para o certificado. O painel mostra quantas ficaram sem o quiz. |
 | Pausar ou liberar de novo | Em **Ver trilha**, no fim da lista. Vale no próximo contato da pessoa com o serviço. |
 | Apagar os dados de alguém | Em **Ver trilha**, **Remover e apagar progresso**. |
 | Cadastrar pela planilha | Na aba **Acessos**, basta o e-mail na primeira coluna. |

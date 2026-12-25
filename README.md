@@ -8,19 +8,19 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 
 ## O que tem aqui
 
-- **39 aulas em 7 assuntos** (as 8 extras levam o selo Bônus):
+- **40 aulas em 7 assuntos** (as 8 extras levam o selo Bônus):
   - **Primeiros passos:** Conheça o Claude; Opus, Fable e esforço; Claude onde você está
-  - **Pedir e conferir:** Pedir bem; Usar com juízo; Boas práticas
+  - **Pedir e conferir:** Pedir bem; Usar com juízo; Uma parte por vez; Boas práticas
   - **Ferramentas do dia a dia:** Projetos e memória; Criar com artifacts; Conectores e pesquisa; Skills; Delegar tarefas inteiras
   - **Claude Duet:** Conheça o Claude Duet; Um dia com o Duet; O que pedir ao Duet; Duet com segurança
   - **Sistemas e programação:** Claude Code (duas aulas); GitHub do zero; Todos os recursos do GitHub; Claude dentro do GitHub; O que fazer com GitHub e Claude; API, agentes e MCP; Microsoft 365; Google Workspace; Apps para Android e iPhone
   - **Segurança:** Segurança no uso diário; Golpes e ordens escondidas; Segurança em projetos e código; Publicar na internet com segurança; Implantar com segurança na empresa
   - **Claude na empresa:** Projetos de IA na empresa; Claude no Excel; Claude no Word e no PowerPoint; Outlook e os quatro juntos; Rotinas administrativas; Claude Duet no Office e no administrativo; Financeiro; Faturamento; Estoque
-- **80 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
+- **83 vídeos curtos**, com transcrição e perguntas no meio: Stella apresenta a teoria, e Vasco mostra os exemplos
 - **Um método próprio**, os cinco passos da bancada: riscar, separar, provar, medir e assinar
-- **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 36 perguntas
+- **Exercícios com gabarito**, quizzes, laboratórios interativos e um desafio final com 38 perguntas
 - **Projeto final** avaliado por régua e certificado de curso livre
-- **34 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
+- **36 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
 - **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida
 
@@ -56,6 +56,7 @@ O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **A
 | `github.js` | as 4 aulas de GitHub |
 | `seguranca.js`, `labs.js` | as 5 aulas de Segurança e os laboratórios delas |
 | `escritorio.js` | as 5 aulas de Office, administrativo e Duet no escritório |
+| `dicas.js` | a aula “Uma parte por vez” e os documentos de dicas |
 | `bonus.js` | as 8 aulas bônus, os assuntos, os exercícios, o glossário e as trilhas por perfil |
 | `docs.js`, `planilhas.js` | os documentos, os códigos e as planilhas da biblioteca |
 | `extras.js` | leitor de documentos, exercícios e simuladores |

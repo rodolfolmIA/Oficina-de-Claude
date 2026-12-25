@@ -4,7 +4,7 @@
 // P._v[idDaAula] = marca feita pela pessoa: [1 assistida ou 0 não assistida, quantas vezes trocou, nota guardada, etapas guardadas].
 //   Assistida: todas as etapas ficam feitas, menos o quiz, que vale nota. As etapas que já existiam vão guardadas na marca, para dar para voltar atrás.
 //   Não assistida: a aula volta ao começo. Se ela tinha quiz, a nota e as etapas ficam guardadas na marca e voltam quando a pessoa marcar de novo.
-// Aula concluída = quiz respondido até o fim ou marca de assistida. O certificado pede o quiz de todas (paginas.js).
+// Aula concluída = quiz respondido até o fim ou marca de assistida. As duas valem igual, também para o certificado (paginas.js).
 window.TRILHA=({C,P,$,$$,E,ico,salva,app})=>{
 const NM={s1:'Teoria',s2:'Exemplo',s3:'Laboratório',s6:'Documentos',s7:'Exercício',s4:'Quiz',s5:'Praticar'};
 const acha=id=>C.aulas.find(a=>a.id===id),AS=C.assuntos.map(x=>({...x,aulas:C.aulas.filter(a=>a.assunto===x.id)})),selo=a=>a.bonus?' <em class="bn">Bônus</em>':'';
@@ -40,7 +40,7 @@ const depois=a=>{const e=C.trilhas[P._t],i=e?e[2].indexOf(a.id):-1;if(i>=0&&e[2]
 /* ---------- peças: a fita métrica ---------- */
 const fita=(a,p=P)=>`<span class="ft" role="img" aria-label="${conta(a,p)} de ${passos(a).length} etapas feitas">${passos(a).map(k=>`<i class="${feita(a,k,p)?'ok':''}"></i>`).join('')}</span>`;
 const fitaGeral=(p=P)=>{const r=resumo(p);return`<span class="ft gde" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}" aria-label="Progresso no curso">${C.aulas.map(a=>`<i style="--p:${conta(a,p)/passos(a).length}" class="${conta(a,p)?'ok':''}${a!==C.aulas[0]&&a===trilhaDe(a).aulas[0]?' g1':''}"></i>`).join('')}</span>`};
-const estado=(a,p=P)=>{const n=conta(a,p),t=passos(a).length,f=passos(a).filter(k=>!feita(a,k,p)),v=p._v?.[a.id],q=a.quiz.length;if(p[a.id]!=null)return`Concluída, ${p[a.id]} de ${q} no quiz`;if(v?.[0])return'Assistida, falta o quiz';return(n?(f.length<4?'Falta: '+f.map(k=>nomeEt(a,k)).join(', '):`${n} de ${t} etapas`):`${a.min} minutos`)+(v?.[2]!=null?`. Nota guardada: ${v[2]}\u00a0de\u00a0${q}`:'')};
+const estado=(a,p=P)=>{const n=conta(a,p),t=passos(a).length,f=passos(a).filter(k=>!feita(a,k,p)),v=p._v?.[a.id],q=a.quiz.length;if(p[a.id]!=null)return`Concluída, ${p[a.id]} de ${q} no quiz`;if(v?.[0])return'Assistida, sem o quiz';return(n?(f.length<4?'Falta: '+f.map(k=>nomeEt(a,k)).join(', '):`${n} de ${t} etapas`):`${a.min} minutos`)+(v?.[2]!=null?`. Nota guardada: ${v[2]}\u00a0de\u00a0${q}`:'')};
 // uma aula por linha, na ordem; com link para quem estuda, sem link no painel do administrador, com caixa de marcar em "Meu progresso"
 const mapa=(aulas,{p=P,atual,link=true,caixa}={})=>`<ol class="mp">${aulas.map((a,i)=>{const f=pronta(a,p),d=`${caixa?'':`<b class="nr">${f?'✓':i+1}</b>`}${ico(a.icone)}<span class="nm">${E(a.nome)}${selo(a)}<small>${E(estado(a,p))}</small></span>${fita(a,p)}`;return`<li class="${a===atual?'at ':''}${f?'fe ':''}${caixa?'lcx':''}">${caixa?`<label class="cxa"><input type="checkbox" value="${a.id}" aria-label="${E(a.nome)}: assistida"${f?' checked':''}></label>`:''}${link?`<a href="#aula-${a.id}"${a===atual?' aria-current="page"':''}>${d}</a>`:`<div>${d}</div>`}</li>`}).join('')}</ol>`;
 const quantas=(T,p=P)=>`${T.aulas.filter(a=>pronta(a,p)).length} de ${T.aulas.length} aulas concluídas`;
@@ -56,7 +56,7 @@ function liga(a,recomeca){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t')
     const c=`${n} de ${ps.length} etapas feitas`;if($('.cta').textContent!==c)$('.cta').textContent=c;
     if(!pn.hidden)lista();
     $$('.et').forEach(e=>{const s=e.dataset.et,j=ps.indexOf(s),px=ps[j+1],f=feita(a,s);e.innerHTML=s==='s5'?(f?'<b class="fei">✓ Etapa concluída</b>':'<button class="pri" data-ok>Já pratiquei: concluir etapa</button>'):f?`<b class="fei">✓ Etapa concluída</b><button data-ir="${px}">Ir para ${nomeEt(a,px)}</button>`:`<button data-ok data-ir="${px}">Concluir ${nomeEt(a,s).toLowerCase()} e ir para ${nomeEt(a,px)}</button>`});
-    const q=P[a.id]!=null,sim=pronta(a),g=P._v?.[a.id]?.[2],rec=sim&&!q?'Falta o <a href="#" data-ir="s4">quiz</a>, que conta para o certificado.':g!=null?`A nota do quiz, ${g}\u00a0de\u00a0${a.quiz.length}, está guardada e volta se você marcar a aula como assistida.`:'';
+    const q=P[a.id]!=null,sim=pronta(a),g=P._v?.[a.id]?.[2],rec=sim&&!q?'O <a href="#" data-ir="s4">quiz</a> é opcional e prepara você para o desafio final.':g!=null?`A nota do quiz, ${g}\u00a0de\u00a0${a.quiz.length}, está guardada e volta se você marcar a aula como assistida.`:'';
     $$('.vst').forEach(e=>e.innerHTML=sim?`<b class="fei">✓ Aula ${q?'concluída':'assistida'}</b><button data-v="0">Marcar como não assistida</button>`:'<button data-v="1">Marcar como assistida</button>');
     const vs=$('.vsn');if(vs&&vs.innerHTML!==rec)vs.innerHTML=rec;
     const z=$('#falta');if(z){const f=ps.filter(s=>!feita(a,s));z.innerHTML=!f.length?'<b>✓ Todas as etapas desta aula estão feitas.</b>':[n&&(q||!sim)?`Nesta aula ainda ${f.length>1?'faltam':'falta'}: ${f.map(s=>`<a href="#" data-ir="${s}">${nomeEt(a,s)}</a>`).join(', ')}.`:'',rec].filter(Boolean).join(' ')}};

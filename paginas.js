@@ -67,7 +67,7 @@ function projeto(){let t=0;const Z=txt(),guarda=()=>{clearTimeout(t);t=setTimeou
 /* ---------- certificado ---------- */
 const minutos=()=>C.aulas.reduce((a,x)=>a+x.min,0),horas=()=>Math.round(minutos()/60);
 const pctD=()=>P._d==null?null:Math.round(P._d/(P._dn||14)*100);
-const exige=()=>{const r=T.resumo();return[[r.quiz===r.total,`Concluir as ${r.total} aulas, com o quiz`,r.quiz===r.total?'Feito':`Você fez ${r.quiz} de ${r.total} quizzes. Aula só marcada como assistida ainda precisa do quiz.`,'#progresso','Ver o que falta'],
+const exige=()=>{const r=T.resumo();return[[r.aulas===r.total,`Concluir as ${r.total} aulas`,r.aulas===r.total?'Feito':`Você concluiu ${r.aulas} de ${r.total}. A aula conta com o quiz feito até o fim ou marcada como assistida.`,'#progresso','Ver o que falta'],
   [pctD()>=70,'Acertar 70% do desafio final',pctD()==null?'Ainda não feito.':`Seu recorde é ${pctD()}%.`,'#desafio','Ir para o desafio'],
   [passou(),'Ter o projeto final aprovado',completa(notas())?`${soma(notas())} de ${MAX} pontos.`:'Ainda sem as cinco notas.','#projeto','Ir para o projeto']]};
 async function desenha(cv,n){const W=cv.width=2000,H=cv.height=1414,c=cv.getContext('2d'),tit='"Familjen Grotesk",sans-serif',tx='Figtree,sans-serif';
