@@ -22,7 +22,7 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 - **Projeto final** avaliado por régua e certificado de curso livre
 - **34 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
-- **Barra de progresso** em cada aula e a tela “Meu progresso”
+- **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida
 
 ## Como abrir
 

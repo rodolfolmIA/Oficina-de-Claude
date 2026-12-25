@@ -36,13 +36,14 @@ function preparar() {
     s.getRange(1, 1, 1, a.cab.length).setValues([a.cab]).setFontWeight('bold').setBackground('#ffc825');
     s.setFrozenRows(1);
     if (k === 'acessos') {
-      s.setColumnWidth(1, 260).setColumnWidth(2, 200);
+      s.setColumnWidth(1, 260).setColumnWidth(2, 200).setColumnWidth(4, 130);
       s.getRange('C2:C').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['liberado', 'pausado'], true).build());
       s.getRange('D2:D').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['aluno', 'administrador'], true).build());
       s.getRange('E2:E').setNumberFormat('dd/mm/yyyy');
     }
     if (k === 'progresso') {
       s.setColumnWidth(1, 260).setColumnWidth(2, 200);
+      [4, 5, 7, 8].forEach(function (c) { s.setColumnWidth(c, 150); });
       s.getRange('C2:C').setNumberFormat('0%');
       s.getRange('G2:H').setNumberFormat('dd/mm/yyyy hh:mm');
       s.hideColumns(9);
@@ -265,8 +266,9 @@ function linhaDe_(p) {
   return { linha: 0, primeiro: new Date(), dados: null };
 }
 function gravar_(p, l, j) {
+  const prontas = Object.keys(j.v).filter(function (k) { return j.v[k][0] === 1; }).concat(Object.keys(j.n)).filter(function (k, i, v) { return v.indexOf(k) === i; }).length;
   const feitas = Object.keys(j.n).length + Object.keys(j.s).reduce(function (t, k) { return t + j.s[k].length; }, 0);
-  const linha = [p.email, p.nome, j.tt ? Math.min(1, feitas / j.tt) : 0, Object.keys(j.n).length, j.u, j.dn ? j.d + ' de ' + j.dn : '', l.primeiro, new Date(), JSON.stringify(j)];
+  const linha = [p.email, p.nome, j.tt ? Math.min(1, feitas / j.tt) : 0, prontas, j.u, j.dn ? j.d + ' de ' + j.dn : '', l.primeiro, new Date(), JSON.stringify(j)];
   const s = aba_('progresso');
   s.getRange(l.linha || s.getLastRow() + 1, 1, 1, 9).setValues([linha]);
   SpreadsheetApp.flush();
@@ -282,14 +284,19 @@ function ler_(t) { try { return t ? pacote_(JSON.parse(String(t))) : null; } cat
 
 /** Aceita só o formato conhecido: nada do que vem do navegador vai para a planilha sem passar por aqui. */
 function pacote_(x) {
-  const id = /^[a-z0-9][a-z0-9-]{0,29}$/, r = { n: {}, s: {}, e: [], d: null, dn: null, t: null, u: '', tt: 0 };
+  const id = /^[a-z0-9][a-z0-9-]{0,29}$/, r = { n: {}, s: {}, v: {}, e: [], d: null, dn: null, t: null, u: '', tt: 0 };
   const inteiro = function (v, max) { return typeof v === 'number' && v >= 0 && v <= max && Math.floor(v) === v; };
+  const etapas = function (v) { return Array.isArray(v) ? v.filter(function (q, i, a) { return /^s[1-9]$/.test(q) && q !== 's4' && a.indexOf(q) === i; }) : []; };
   if (!x || typeof x !== 'object') throw erro_('dados');
   Object.keys(x.n || {}).slice(0, 80).forEach(function (k) { if (id.test(k) && inteiro(x.n[k], 50)) r.n[k] = x.n[k]; });
   Object.keys(x.s || {}).slice(0, 80).forEach(function (k) {
-    if (!id.test(k) || !Array.isArray(x.s[k])) return;
-    const v = x.s[k].filter(function (q, i, a) { return /^s[1-9]$/.test(q) && q !== 's4' && a.indexOf(q) === i; });
-    if (v.length) r.s[k] = v;
+    const v = etapas(x.s[k]);
+    if (id.test(k) && v.length) r.s[k] = v;
+  });
+  // marca de aula assistida: [1 sim ou 0 não, quantas vezes trocou, nota guardada, etapas guardadas]
+  Object.keys(x.v || {}).slice(0, 80).forEach(function (k) {
+    const m = x.v[k];
+    if (id.test(k) && Array.isArray(m) && (m[0] === 0 || m[0] === 1) && inteiro(m[1], 1e6) && m[1] > 0) r.v[k] = [m[0], m[1], inteiro(m[2], 50) ? m[2] : null, etapas(m[3])];
   });
   if (Array.isArray(x.e)) r.e = x.e.filter(function (q) { return typeof q === 'string' && /^[a-z0-9-]{1,30}:\d{1,3}$/.test(q); }).slice(0, 200);
   if (inteiro(x.d, 200) && inteiro(x.dn, 200) && x.dn > 0 && x.d <= x.dn) { r.d = x.d; r.dn = x.dn; }
@@ -303,13 +310,29 @@ function pacote_(x) {
   }
   return r;
 }
-/** Junta o que já estava salvo com o que chegou. Notas e etapas nunca diminuem, mesmo com dois aparelhos. */
+/** A mesma aula vinda de dois aparelhos. A última troca de marca decide; sem marca, vale a soma. Precisa dar o mesmo que juntaAula, em trilha.js. */
+function juntarAula_(x, y) {
+  const vez = function (z) { return z.v ? z.v[1] * 2 + z.v[0] : 0; };
+  const maior = function (l) { const v = l.filter(function (q) { return q !== null; }); return v.length ? Math.max.apply(null, v) : null; };
+  const une = function (l) { return [].concat.apply([], l).filter(function (q, i, v) { return v.indexOf(q) === i; }); };
+  const nova = vez(y) > vez(x) ? y : x, velha = nova === x ? y : x, m = nova.v;
+  if (vez(x) === vez(y)) return { n: maior([x.n, y.n]), s: une([x.s, y.s]), v: m && [m[0], m[1], maior([m[2], velha.v[2]]), une([m[3], velha.v[3]])] };
+  const g = velha.v && velha.v[0] === 0 ? velha.v : [0, 0, null, []];
+  if (m[0] === 1) return { n: maior([nova.n, velha.n, g[2]]), s: une([nova.s, velha.s, g[3]]), v: m };
+  return { n: nova.n, s: nova.s, v: [0, m[1], maior([m[2], velha.n, g[2]]), une([m[3], velha.n === null ? [] : velha.s, g[3]])] };
+}
+/** Junta o que já estava salvo com o que chegou. Nada se perde: aula marcada como não assistida leva a nota e as etapas dentro da marca. */
 function juntar_(a, b) {
   if (!a) return b;
-  const r = { n: {}, s: {}, e: b.e, d: b.d, dn: b.dn, t: b.t, u: b.u || a.u, tt: b.tt || a.tt };
-  [a, b].forEach(function (x) {
-    Object.keys(x.n).forEach(function (k) { r.n[k] = Math.max(x.n[k], r.n[k] === undefined ? 0 : r.n[k]); });
-    Object.keys(x.s).forEach(function (k) { r.s[k] = (r.s[k] || []).concat(x.s[k]).filter(function (q, i, v) { return v.indexOf(q) === i; }); });
+  const r = { n: {}, s: {}, v: {}, e: b.e, d: b.d, dn: b.dn, t: b.t, u: b.u || a.u, tt: b.tt || a.tt }, ids = {};
+  const pega = function (o, k, vazio) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : vazio; };
+  const aula = function (p, k) { return { n: pega(p.n, k, null), s: pega(p.s, k, []), v: pega(p.v, k, null) }; };
+  [a, b].forEach(function (p) { [p.n, p.s, p.v].forEach(function (o) { Object.keys(o).forEach(function (k) { ids[k] = 1; }); }); });
+  Object.keys(ids).forEach(function (k) {
+    const z = juntarAula_(aula(a, k), aula(b, k));
+    if (z.n !== null) r.n[k] = z.n;
+    if (z.s.length) r.s[k] = z.s;
+    if (z.v) r.v[k] = z.v;
   });
   if (a.dn && (!b.dn || a.d / a.dn > b.d / b.dn)) { r.d = a.d; r.dn = a.dn; }
   const soma = function (p) { return p ? p.n.reduce(function (t, v) { return t + v; }, 0) : -1; };
