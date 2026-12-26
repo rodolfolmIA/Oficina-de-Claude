@@ -86,6 +86,15 @@ Onde ficam as 12 ferramentas da Bancada
   bancada.js      a tela de todas, dentro das aulas e na página Bancada
   A ferramenta errou com o pedido de alguém? Some a frase em regras.teste.js, corrija a regra e rode o teste.
 
+Onde ficam a entrada por e-mail e os convites
+  acesso.js         a entrada, a conta de cada pessoa e o painel de quem administra
+  convites.js       convidar, aceitar, aprovar e a página "Convidar para o curso"
+  acesso/Codigo.gs  o serviço que mora na planilha do Google. As regras que valem, como o limite por mês, estão nele
+  acesso/LEIA.md    como ligar, atualizar e usar. Este e o Codigo.gs só existem no GitHub
+  Mudou o Codigo.gs? Some 1 em VERSAO e troque "Versão N." no guia. A planilha só muda quando quem administra
+  cola o código novo e publica uma "Nova versão". Até lá, a página precisa funcionar com o código anterior.
+  Para testar, use uma planilha de teste: convite e código de entrada chegam a pessoas de verdade.
+
 Regras
   - Vídeo não fala preço, plano nem versão de modelo. Isso fica em fatos.js, com data, na página "Preços e limites".
   - Os casos são inventados. Empresa real não entra em caso. A lista do que não pode aparecer está em ../marca.js.
