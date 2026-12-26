@@ -2,16 +2,32 @@
 // Os vídeos não falam preço nem limite de plano: apontam para a página "Preços e limites" (#fatos), que lê este arquivo.
 // Cada grupo tem data de conferência (visto) e fonte oficial. Passou de 31 dias, a página avisa e o conferir.js cobra.
 // fichas: valores curtos usados nos textos, como {opus}, {api-opus} ou {apple-conta}. Mude aqui e o curso inteiro acompanha.
+// motores e niveis: TODOS os modelos e TODOS os níveis de esforço. A aula "Modelos e esforço", a tabela de bolso e a ferramenta da bancada
+// (regras.js) leem daqui, e o conferir.js cobra que nenhum fique de fora. Saiu ou entrou um modelo? Mude aqui primeiro.
 // usa: aulas que dependem do grupo. procura: expressões que o "node kit/conferir.js --fato <id>" usa para achar os textos a revisar.
 (raiz=>{
 // preço da API por milhão de tokens: [entrada, saída]
 const api={haiku:['US$ 0,10','US$ 0,50'],sonnet:['US$ 2','US$ 10'],opus:['US$ 4','US$ 20'],fable:['US$ 8','US$ 40']};
+// a mesma tabela em número, para a ferramenta que calcula o gasto do mês
+const nu=s=>+s.replace(/[^\d,]/g,'').replace(',','.');
 const FATOS={
 validade:31,
+// do mais leve ao mais capaz. nome: família. padrao: nível em que ele começa (posição em niveis). ant: versões anteriores que ainda funcionam
+// acesso: como cada plano usa o modelo. sim, nao, credito (créditos à parte), metade (até metade do limite semanal) ou assento (depende do assento)
+motores:[
+  {k:'haiku',nome:'Haiku',padrao:1,ant:['4.5'],acesso:{gratuito:'sim',pro:'sim',max:'sim',equipe:'sim',api:'sim'}},
+  {k:'sonnet',nome:'Sonnet',padrao:1,ant:['5.5','5','4.6'],acesso:{gratuito:'sim',pro:'sim',max:'sim',equipe:'sim',api:'sim'}},
+  {k:'opus',nome:'Opus',padrao:1,ant:['5.5','5','4.8','4.7','4.6','4.5'],acesso:{gratuito:'nao',pro:'sim',max:'sim',equipe:'sim',api:'sim'}},
+  {k:'fable',nome:'Fable',padrao:2,ant:['5.1','5'],acesso:{gratuito:'nao',pro:'credito',max:'metade',equipe:'assento',api:'sim'}}],
+// [nome no aplicativo em português, nome na API e no Claude Code]
+niveis:[['Baixo','low'],['Médio','medium'],['Alto','high'],['Muito alto','xhigh'],['Máximo','max']],
+// preço da API em número, por milhão de tokens. grande: preço do Haiku quando o pedido passa de 100 mil tokens. lote: desconto do envio em lote
+apiN:{...Object.fromEntries(Object.entries(api).map(([m,[e,s]])=>[m,[nu(e),nu(s)]])),grande:{haiku:[100000,.5,2.5]},lote:.5},
 fichas:{
   opus:'Opus 5.6',fable:'Fable 5.2',sonnet:'Sonnet 5.6',haiku:'Haiku 5.5',mythos:'Mythos 5.2',
   'id-opus':'claude-opus-5-6','id-fable':'claude-fable-5-2','id-sonnet':'claude-sonnet-5-6','id-haiku':'claude-haiku-5-5',
   ...Object.fromEntries(Object.entries(api).map(([m,[e,s]])=>['api-'+m,`${e} de entrada e ${s} de saída`])),
+  'acesso-haiku':'Todos os planos, inclusive o gratuito','acesso-sonnet':'Todos os planos, inclusive o gratuito','acesso-opus':'Planos pagos. Em empresas, quem administra define os modelos liberados','acesso-fable':'Max, Ultra e assentos premium: até metade do limite semanal. Pro e assentos padrão: créditos à parte',
   'play-conta':'US$ 25','apple-conta':'US$ 99','play-teste':'12 pessoas por 14 dias seguidos','gh-actions':'US$ 12','duet-paises':'153','anpd-prazo':'3 dias úteis'},
 grupos:[
 {id:'planos-pessoa',t:'Planos para uma pessoa',visto:'24/12/2026',usa:['conheca','modelos','lugares'],procura:['plano gratuito','planos? pagos?','Pro, Max','no Pro\\b'],
@@ -55,6 +71,48 @@ grupos:[
     ['{fable}','O mais capaz',...api.fable]],
   nota:'No {haiku}, pedidos com mais de 100 mil tokens custam US$ 0,50 de entrada e US$ 2,50 de saída. Em lote (batch), a API cobra metade. A API é uma conta à parte do aplicativo. Max, Ultra e Team ganham um crédito por mês para ela, que precisa ser ativado nas configurações de cobrança.',
   fonte:[['Preços da API','https://claude.com/pricing#api'],['Visão geral dos modelos','https://platform.claude.com/docs/en/models/overview'],['Fable no seu plano','https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan'],['Crédito mensal para a API','https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans']]},
+{id:'esforco',t:'Os cinco níveis de esforço',visto:'25/12/2026',usa:['modelos','code','api'],procura:['esforço (?:baixo|médio|alto|muito alto|máximo)','cinco níveis','/effort'],
+  cab:['No aplicativo','Na API e no Claude Code','O que muda','Quando usar'],
+  lin:[
+    ['Baixo','low','O mais rápido e econômico. Pensa pouco e confere pouco','Pergunta curta, ajuste de texto, item simples em grande volume'],
+    ['Médio','medium','Equilíbrio entre qualidade e gasto','O trabalho do dia a dia. É o ponto de partida do Haiku, do Sonnet e do Opus'],
+    ['Alto','high','Usa quanto a tarefa precisar: pensa mais, abre mais arquivos, confere','Raciocínio difícil, código difícil, erro que custa caro. É o ponto de partida do Fable'],
+    ['Muito alto','xhigh','Feito para trabalho longo, de muitas etapas','Programação e tarefas de agente com mais de 30 minutos'],
+    ['Máximo','max','A maior capacidade do modelo, com mais espera e mais gasto','O mais difícil, quando acertar vale mais que o tempo']],
+  nota:'No menu do aplicativo, o nível recomendado para cada modelo aparece marcado como “Padrão”. No Claude Code, todos os modelos atuais começam no Médio, inclusive o Fable. Nos quatro modelos atuais, o pensamento fica sempre ligado no aplicativo: quem regula é o esforço. O mesmo nome não quer dizer a mesma quantidade de trabalho em modelos diferentes. Em empresas, quem administra pode desligar modelos e níveis.',
+  fonte:[['Qual modelo usar, na central de ajuda, em português','https://support.claude.com/pt/articles/8664678-which-claude-model-should-i-use'],['Esforço, na documentação da API','https://platform.claude.com/docs/en/build-with-claude/effort'],['Modelo e esforço no Claude Code','https://code.claude.com/docs/en/model-config']]},
+{id:'modelos-anteriores',t:'Modelos anteriores que ainda funcionam',visto:'25/12/2026',usa:['modelos','api'],procura:['modelos? anterior(?:es)?'],
+  cab:['Família','Versões anteriores','Esforço que aceitam'],
+  lin:[
+    ['Haiku','4.5','Não tem ajuste de esforço. Lê até 200 mil tokens, contra 1 milhão dos atuais'],
+    ['Sonnet','5.5, 5 e 4.6','Os cinco níveis. O 4.6 não tem o Muito alto'],
+    ['Opus','5.5, 5, 4.8, 4.7, 4.6 e 4.5','Os cinco níveis. O 4.6 não tem o Muito alto, e o 4.5 vai só até o Alto'],
+    ['Fable','5.1 e 5','Os cinco níveis'],
+    ['Mythos','5.2, 5.1 e 5','Só para organizações verificadas pela Anthropic. O 5.2 tem as mesmas capacidades do {fable}']],
+  nota:'No aplicativo, parte deles fica em “Mais modelos”. Vale usar um anterior quando um trabalho já foi testado nele e a troca ainda não foi medida. Para tarefa nova, comece pelos atuais.',
+  fonte:[['Visão geral dos modelos','https://platform.claude.com/docs/en/models/overview'],['Qual modelo usar, na central de ajuda, em português','https://support.claude.com/pt/articles/8664678-which-claude-model-should-i-use'],['Esforço, na documentação da API','https://platform.claude.com/docs/en/build-with-claude/effort']]},
+{id:'memoria',t:'Memória e instruções: onde cada coisa fica',visto:'25/12/2026',usa:['projetos'],procura:['Seu Claude','memória da conta','memória geral'],
+  cab:['O quê','Onde fica','Onde vale'],
+  lin:[
+    ['Instruções suas','Configurações, Seu Claude, campo “Instruções”. No menu antigo: Conta, “Instruções para Claude”','Em todas as conversas'],
+    ['Memória da conta','Peça na conversa: “lembre disto”. Para ler, corrigir ou apagar: Configurações, Seu Claude, “Memória do Claude”, Abrir','Nas suas conversas e também dentro dos projetos'],
+    ['Memória do projeto','É salva no projeto enquanto você trabalha nele. Para separar: na página do projeto, em Memória, desligue “Usar memória da conta”','No projeto. Com a memória ligada, ele também pode citar fora dali. Um projeto não usa a memória de outro'],
+    ['Instruções do projeto','Na página do projeto, botão “Definir instruções do projeto”','Só nas conversas daquele projeto'],
+    ['Conversa sem memória','Botão +, desligue a memória antes da primeira mensagem. Ou abra no modo incógnito','Só naquela conversa']],
+  nota:'No Team e no Enterprise, quem administra decide se a memória fica disponível.',
+  fonte:[['Memória e busca nas conversas, na central de ajuda, em português','https://support.claude.com/pt/articles/11817273'],['Personalização: instruções, projetos e habilidades','https://support.claude.com/pt/articles/10185728'],['Criar e gerenciar projetos','https://support.claude.com/pt/articles/9519177']]},
+{id:'skills',t:'Skills: o que o arquivo precisa ter e onde enviar',visto:'25/12/2026',usa:['skills'],procura:['SKILL\\.md','upload de uma habilidade','64 letras'],
+  cab:['Assunto','Como está hoje'],
+  lin:[
+    ['Nome no menu','Em português, o aplicativo chama skill de “habilidade”'],
+    ['Planos','Todos, inclusive o gratuito'],
+    ['Antes de tudo','Em Configurações, Recursos, ligue “Execução de código e criação de arquivos”. No menu novo, o nome é “Criar e editar arquivos”'],
+    ['Nome da skill','Até 64 letras: minúsculas sem acento, números e hífens. Não pode ter “claude” nem “anthropic”'],
+    ['Descrição','Até 1.024 letras, em terceira pessoa. Diz o que a skill faz e quando usar'],
+    ['Arquivo para enviar','Um .zip com uma pasta dentro. A pasta tem o mesmo nome da skill e guarda o SKILL.md'],
+    ['Onde enviar','Na barra lateral, abra Plugins, Adicionar e “Fazer upload do plugin”. No menu antigo: Personalizar, Habilidades, botão + e “Fazer upload de uma habilidade”'],
+    ['Na equipe','No Team e no Enterprise dá para compartilhar, depois que quem administra liberar. Quem recebe só lê']],
+  fonte:[['Usar skills, na central de ajuda, em português','https://support.claude.com/pt/articles/12512180-use-skills-in-claude'],['Criar uma skill','https://support.claude.com/pt/articles/12512198-creating-custom-skills'],['Regras do arquivo, na documentação','https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices']]},
 {id:'duet',t:'Claude Duet',visto:'24/12/2026',usa:['duet','duet-dia','duet-seguranca'],procura:['153 países','150 países','claude\\.ai/duet','limite semanal'],
   cab:['Assunto','Como está hoje'],
   lin:[
@@ -114,6 +172,8 @@ grupos:[
   nota:'Empresas de pequeno porte podem ter prazo em dobro. Confirme com o encarregado de dados ou com um advogado: esta tabela não é orientação jurídica.',
   fonte:[['Resolução CD/ANPD nº 15, de 2024','https://www.legisweb.com.br/legislacao/?id=458235'],['LGPD, Lei 13.709 de 2018','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm']]}
 ]};
+// {padrao-haiku}, {padrao-opus}...: o nível de esforço em que cada modelo começa
+FATOS.motores.forEach(m=>FATOS.fichas['padrao-'+m.k]=FATOS.niveis[m.padrao][0]);
 // data mais antiga entre os grupos: é ela que aparece no rodapé
 const dia=s=>{const[d,m,a]=s.split('/').map(Number);return Date.UTC(a,m-1,d)};
 FATOS.dia=dia;FATOS.visto=FATOS.grupos.map(g=>g.visto).sort((a,b)=>dia(a)-dia(b))[0];

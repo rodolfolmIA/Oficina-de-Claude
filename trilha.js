@@ -74,6 +74,8 @@ function liga(a,recomeca){const T=trilhaDe(a),bs=$$('.est button'),bt=$('.ab-t')
   const L=a.lab2||a.lab,l=$(a.lab2?'#lab2':'#lab');let toques=0;
   const FIM={classifica:()=>!!$('#pl',l)?.textContent,monta:()=>toques>1,ordena:()=>$('ol',l)?.children.length===L.passos.length,agente:()=>$('.fim button',l)?.textContent==='Rodar de novo',motor:()=>{const b=$('#px',l);return!!b&&!b.parentNode.hidden&&b.textContent==='Recomeçar'},cacaerro:()=>$('.cf',l)?.textContent==='Recomeçar',simulador:()=>toques>2,ideias:()=>P[L.banco?'_l_'+L.banco:'_l']?.length>0,...Object.fromEntries(['ramos','pagina','chaves','diagnostico','ensaio','roteiro'].map(t=>[t,()=>!!l.dataset.fim]))}[L.tipo];
   const ve=()=>{toques++;setTimeout(()=>{if(FIM?.())etapa(a,'s3')})};l.addEventListener(L.tipo==='simulador'?'change':'click',ve);
+  // a ferramenta da aula, usada com um caso da pessoa, vale como o laboratório (bancada.js)
+  $('#fer')?.addEventListener('pronto',()=>etapa(a,'s3'));
   $('#docs')?.addEventListener('click',e=>{if(e.target.closest('.ab')?.getAttribute('aria-expanded')==='true')etapa(a,'s6')});
   // exercício: conta quando houve tentativa e correção
   const x=$('#exr'),vx=()=>setTimeout(()=>{const f=$$('.cpo .fb',x),certas=f.length&&f.every(q=>q.textContent&&!q.classList.contains('x')),tentou=certas||$('#rx',x).value.trim().length>=20;if(tentou&&(certas||!$('.gab',x).hidden||!$('.cor',x).hidden))etapa(a,'s7')});

@@ -7,6 +7,8 @@ Mudou alguma coisa? O caminho é este
      fala ou cena de um vídeo                          roteiros.js
      palavra lida errado na narração                   pronuncia.json
      texto de aula, documento ou exercício             o arquivo da aula (lista no fim)
+     tarefa, mapa ou regra de modelo e esforço         ../regras.js
+     outra ferramenta da Bancada                       ../regras-mais.js
      números de uma planilha                           planilhas.py
   2. Dentro de kit/, rode:  node conferir.js
      Ele lista cada vídeo, capa, planilha, imagem e texto que ficou para trás e dá o comando para refazer.
@@ -15,11 +17,19 @@ Mudou alguma coisa? O caminho é este
 O selo dos vídeos
   Cada vídeo tem um selo em selos.json: a marca do que entrou nele (fala, voz, nomes, desenho e cena).
   Quando uma dessas coisas muda, o selo deixa de bater, e o conferidor diz qual vídeo e qual cena refazer.
-  O palco.html entra em todos: mudou uma linha dele, os 83 vídeos ficam para refazer.
+  O palco.html entra em todos: mudou uma linha dele, os 84 vídeos ficam para refazer.
   Não dá para gravar agora? node conferir.js --marcar "motivo" põe um aviso na página, embaixo de cada
   vídeo desatualizado. O aviso sai quando o vídeo é gravado de novo.
   A imagem de prévia do link, previa.png, também tem selo.
   Documentos do Word e o certificado são montados na hora, com o texto atual. Não têm como ficar para trás.
+
+Saiu um modelo ou um nível de esforço
+  A aula "Modelos e esforço", a ferramenta e a tabela de bolso falam sempre de todos. O conferidor cobra.
+    1. ../fatos.js      nome, versão, preço, padrão e planos, em api, fichas, motores e niveis. Data nova em "visto"
+    2. ../regras.js     a coluna do modelo no mapa (MAPA), o texto dele (POR) e as faixas de pontos (FAIXAS)
+    3. ../curso.js      na aula "modelos": a ficha, o ponto "Como pedir ao..." e um caso do laboratório
+    4. roteiros.js      os vídeos modelos-teoria e modelos-tarefas
+    5. node conferir.js diz o que ainda falta. Um modelo antigo vai para "modelos-anteriores", em ../fatos.js
 
 Outras perguntas que o conferidor responde
   node conferir.js --fato modelos      onde um fato aparece: aulas, vídeos, quizzes e documentos
@@ -51,6 +61,8 @@ Arquivos do kit
   planilhas.py    dados e fórmulas das planilhas
   previa.js       imagem de prévia do link
   conferir.js     conferidor
+  regras.teste.js, regras-mais.teste.js
+                  testes das ferramentas. O conferidor também roda os dois
   selos.json      selos. Gerado, não se edita
   base.js         o que os programas têm em comum
   Se você baixou o kit pela página do Claude, palco, voz e planilhas vêm como .txt.
@@ -62,11 +74,17 @@ Onde fica cada aula
   github.js      as 4 aulas de GitHub, os 36 pedidos e os 4 documentos delas
   seguranca.js   as 5 aulas de Segurança, os laboratórios e os 6 documentos delas
   escritorio.js  as 5 aulas de Office, administrativo e Duet no escritório, os 78 pedidos e os 5 documentos delas
-  dicas.js       a aula "Uma parte por vez" e os 2 documentos de dicas
+  dicas.js       a aula "Uma parte por vez", os 2 documentos de dicas e a tabela de bolso de modelo e esforço
   bonus.js       as 8 aulas bônus, os assuntos, os exercícios de todas as aulas, o glossário e as trilhas por perfil
   docs.js        os documentos e códigos da biblioteca
   paginas.js     Preços e limites, projeto final, certificado, privacidade e sobre
   labs.js        os laboratórios de Segurança
+
+Onde ficam as 12 ferramentas da Bancada
+  regras.js       modelo e esforço: as 38 tarefas, o mapa, as perguntas e o que fazer quando não fica bom
+  regras-mais.js  as outras 11: perguntas, contas e textos de cada uma
+  bancada.js      a tela de todas, dentro das aulas e na página Bancada
+  A ferramenta errou com o pedido de alguém? Some a frase em regras.teste.js, corrija a regra e rode o teste.
 
 Regras
   - Vídeo não fala preço, plano nem versão de modelo. Isso fica em fatos.js, com data, na página "Preços e limites".
@@ -74,6 +92,8 @@ Regras
   - Nos textos, escreva {curso}, {teoria} e {exemplo} no lugar dos nomes.
   - Os números dos vídeos, das aulas e das planilhas são os mesmos. Mudou um, confira os três com --onde.
   - Em perguntas de vídeo e de quiz, a primeira opção é a correta. A página embaralha.
+  - Nada do que a pessoa escreve em uma ferramenta pode ser enviado nem guardado. A opinião do Claude só vai se ela pedir.
+  - Nos programas da página, não use "(?<" em buscas: iPhones antigos não entendem, e a página inteira para.
   - Não troque o identificador de uma aula, nem o título de um pedido pronto: o progresso das pessoas depende deles.
   - A planilha treino-excel tem cinco erros de propósito. Mudou um valor? Confira a aba Gabarito, a aula office-excel
     e o vídeo office-excel-exemplo.

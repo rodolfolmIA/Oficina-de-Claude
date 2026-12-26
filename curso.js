@@ -2,7 +2,7 @@
 // Mantenha os "id" das aulas: o progresso salvo depende deles.
 // Em quiz, desafio e perguntas de vídeo, a PRIMEIRA opção é a correta (a página embaralha).
 window.CURSO = {
-  "verificado": "24/12/2026",
+  "verificado": "25/12/2026",
   "novidades": [
     [
       "23/12/2026",
@@ -109,33 +109,57 @@ window.CURSO = {
     {
       "id": "modelos",
       "icone": "motor",
-      "nome": "Opus, Fable e esforço",
-      "min": 14,
-      "resumo": "Quando usar cada modelo, como comparar custos e por que o esforço vem antes da troca.",
-      "objetivos": ["Diferenciar Haiku, Sonnet, Opus e Fable","Usar o esforço antes de trocar de modelo","Calcular o custo por tarefa concluída"],
+      "nome": "Modelos e esforço",
+      "min": 20,
+      "resumo": "Os quatro modelos, os cinco níveis de esforço e a combinação certa para cada tarefa.",
+      "objetivos": ["Diferenciar Haiku, Sonnet, Opus e Fable","Escolher o nível de esforço, do Baixo ao Máximo","Indicar modelo e esforço para uma tarefa sua"],
       "fichas": [
+        [
+          "{haiku}",
+          "O mais rápido e o mais barato",
+          [
+            ["Melhor em","A mesma regra em muitos itens: classificar, extrair, padronizar, responder a perguntas parecidas"],
+            ["Exemplo","Tirar data, valor e fornecedor de 400 notas fiscais"],
+            ["Comece no esforço","{padrao-haiku}"],
+            ["Quando mudar","Baixo, se o item é simples. Alto, se a regra tem exceções"],
+            ["Acesso","{acesso-haiku}"],
+            ["Preço na API, por milhão de tokens","{api-haiku}"]
+          ]
+        ],
+        [
+          "{sonnet}",
+          "Rápido e equilibrado",
+          [
+            ["Melhor em","Tarefa com começo e fim claros: textos, resumos, ideias, fórmulas, páginas e consertos"],
+            ["Exemplo","Resumir a ata de uma reunião de uma hora, com decisões e responsáveis"],
+            ["Comece no esforço","{padrao-sonnet}"],
+            ["Quando mudar","Baixo, em mensagem curta. Alto, com dinheiro ou código para conferir"],
+            ["Acesso","{acesso-sonnet}"],
+            ["Preço na API, por milhão de tokens","{api-sonnet}"]
+          ]
+        ],
         [
           "{opus}",
           "O ponto de partida para trabalho",
           [
-            ["Lançamento","21/12/2026"],
-            ["Melhor em","código longo, documentos, imagens e gráficos densos"],
-            ["Acesso","Pro, Max, Ultra, Team e Enterprise. Em empresas, quem administra define os modelos liberados"],
-            ["Preço na API, por milhão de tokens","{api-opus}"],
-            ["Contexto na API","1 milhão de tokens"],
-            ["Esforço padrão na API","médio"]
+            ["Melhor em","Trabalho completo: documentos, planilhas, comparações, contratos, pesquisa e sistemas"],
+            ["Exemplo","Comparar três propostas de fornecedor e recomendar uma"],
+            ["Comece no esforço","{padrao-opus}"],
+            ["Quando mudar","Alto, se errar custa caro. Muito alto, em horas de programação. Máximo, no mais difícil"],
+            ["Acesso","{acesso-opus}"],
+            ["Preço na API, por milhão de tokens","{api-opus}"]
           ]
         ],
         [
           "{fable}",
           "O mais capaz para o público geral",
           [
-            ["Lançamento","09/11/2026"],
-            ["Melhor em","projetos longos, ambíguos, com muitas etapas"],
-            ["Acesso","Max, Ultra e assentos premium: até 50% do limite semanal. Pro e assentos padrão: créditos à parte"],
-            ["Preço na API, por milhão de tokens","{api-fable}"],
-            ["Contexto na API","1 milhão de tokens"],
-            ["Esforço padrão na API","alto"]
+            ["Melhor em","Trabalho longo e aberto: estratégia, pesquisa profunda e projetos de dias"],
+            ["Exemplo","Definir a estratégia de fornecedores para os próximos cinco anos"],
+            ["Comece no esforço","{padrao-fable}"],
+            ["Quando mudar","Médio, nas etapas de rotina. Muito alto, só depois de comparar e ver diferença"],
+            ["Acesso","{acesso-fable}"],
+            ["Preço na API, por milhão de tokens","{api-fable}"]
           ]
         ]
       ],
@@ -145,8 +169,24 @@ window.CURSO = {
           "Ele não sabia ou não se dedicou? Parou no meio, pulou um anexo, não conferiu: aumente o esforço. Tentou de verdade e não deu conta: suba de modelo."
         ],
         [
-          "Cinco níveis de esforço",
-          "Baixo, médio, alto, muito alto e máximo. Comece no padrão e mova um nível por vez. Trocou de modelo? Volte ao padrão: o mesmo nome significa outra quantidade de trabalho."
+          "Comece no padrão e mude uma coisa por vez",
+          "Cada modelo tem um ponto de partida: Haiku no {padrao-haiku}, Sonnet no {padrao-sonnet}, Opus no {padrao-opus} e Fable no {padrao-fable}. Trocou de modelo? Volte ao padrão dele: o mesmo nome de nível significa outra quantidade de trabalho."
+        ],
+        [
+          "Esforço não é tamanho da resposta",
+          "Mais esforço é mais raciocínio e mais conferência. O tamanho quem decide é o seu pedido: “em até dez linhas”, “uma página, no máximo”."
+        ],
+        [
+          "Os quatro leem o mesmo tanto",
+          "Na API, todos aceitam até 1 milhão de tokens em uma conversa. Arquivo grande, sozinho, não pede um modelo maior. Quem decide é a dificuldade do que você vai fazer com ele."
+        ],
+        [
+          "Como pedir ao Haiku",
+          "Uma regra só, por escrito, com três exemplos certos. E uma saída para a dúvida: “se não couber em nenhuma categoria, escreva dúvida”."
+        ],
+        [
+          "Como pedir ao Sonnet",
+          "Diga o resultado, o tamanho e o tom, e mostre um exemplo seu. No esforço Baixo ele confere menos: termine com “confira os números e as datas”."
         ],
         [
           "Como pedir ao Opus",
@@ -160,12 +200,10 @@ window.CURSO = {
           "Compare o custo da tarefa pronta",
           "O Fable custa mais por token. Mas, se ele acerta de primeira onde o Opus precisa de três tentativas, pode sair mais barato. Conte até o trabalho ficar pronto."
         ],
-        ["O preço muda, a escada não","Valores e limites mudam várias vezes por ano. Eles ficam em uma página só do curso, “Preços e limites”, com data e fonte. A ordem da escada continua valendo."],
-        [
-          "E o Mythos?",
-          "O {mythos} tem as especificações do {fable}, mas só organizações verificadas pela Anthropic têm acesso. Você não precisa dele para este curso."
-        ]
+        ["O preço muda, a escada não","Valores e limites mudam várias vezes por ano. Eles ficam em uma página só do curso, “Preços e limites”, com data e fonte. A ordem da escada continua valendo."]
       ],
+      "blocos": {"s1":["perguntas","niveis","mapa","anteriores"],"s2":["tarefas","sintomas"]},
+      "videos": [["modelos-tarefas","Seis tarefas, seis escolhas"]],
       "erro": [
         "Deixar tudo no modelo mais caro e no esforço máximo",
         "Além de gastar o limite, a resposta demora e o Claude pode fazer mais do que você pediu. Esforço alto diz a ele “isto é complicado”, e ele acredita. Reserve para o que é mesmo."
@@ -174,19 +212,19 @@ window.CURSO = {
         "s": "Você recebeu três contratos de fornecedores e precisa escolher um para os próximos cinco anos.",
         "p": [
           [
-            "Opus, esforço padrão",
+            "Opus, esforço Médio",
             "Compare os três contratos anexos em uma tabela: preço, prazo, multa e reajuste. Cite a cláusula de onde saiu cada informação. Diga quais anexos você leu.",
-            "“Quais anexos você leu” revela se ele pulou algo."
+            "É o ponto de partida dele. “Quais anexos você leu” revela se pulou algo."
           ],
           [
-            "Opus, esforço alto",
+            "Opus, esforço Alto",
             "Refaça lendo todos os anexos por inteiro. Procure cláusulas que contradizem o corpo do contrato. Liste só o que mudou em relação à tabela anterior.",
-            "Mesmo modelo, mais trabalho. Quase sempre basta."
+            "Mesmo modelo, um nível a mais. Quase sempre basta."
           ],
           [
-            "Fable, contando a intenção",
+            "Fable, esforço Alto",
             "Quero reduzir o risco dos próximos 5 anos, não apenas o preço. Defenda uma estratégia de negociação, teste contra três cenários (inflação alta, atraso na entrega, saída do fornecedor) e diga o que faria você mudar de ideia. Escreva uma linha a cada etapa concluída.",
-            "Pergunta aberta, critério claro e caminho livre."
+            "A pergunta ficou aberta. Mudou o modelo, e o esforço voltou ao padrão dele. Conte a intenção e deixe o caminho livre."
           ]
         ]
       },
@@ -194,19 +232,23 @@ window.CURSO = {
         "tipo": "motor",
         "titulo": "Sala de máquinas: escolha o modelo e o esforço",
         "casos": [
-          ["Classificar 8 mil avaliações de clientes em positiva, neutra ou negativa",[0,0],[0,1],"Tarefa simples e repetida: velocidade e custo mandam."],
+          ["Classificar 8 mil avaliações de clientes em positiva, neutra ou negativa",[0,0],[0,1],"A mesma regra em todos os itens: velocidade e custo mandam."],
           ["Resumir a ata de uma reunião de uma hora",[1,2],[0,1],"Trabalho curto e fácil de conferir. O padrão resolve."],
+          ["Comparar o extrato do banco com o contas a pagar e listar as diferenças",[1,2],[2,2],"A regra é clara, e por isso cabe no Sonnet. Mas é dinheiro: um nível a mais compra conferência."],
+          ["Comparar três propostas de fornecedor e recomendar uma",[2,2],[1,2],"Ler várias fontes, pesar critérios e defender uma escolha é o dia a dia do Opus."],
           [
             "Revisar um contrato de 60 páginas com anexos, sem ser da área jurídica",
             [2,2],
             [2,3],
             "Você não consegue conferir sozinho, então vale pagar por mais autoconferência. E, antes de assinar, fale com um advogado."
           ],
+          ["Criar um sistema de agendamento para uma clínica, com login e lembretes",[2,2],[3,3],"Horas de programação, com partes que precisam funcionar juntas. É para isso que existe o Muito alto."],
+          ["Procurar falhas de segurança no login e no pagamento do seu sistema",[2,2],[3,4],"Ninguém sabe onde está o problema, e deixar passar custa muito. É um dos poucos casos em que o Máximo se paga."],
           [
             "Planejar a migração de um sistema inteiro, trabalho de dias, sem caminho claro",
             [3,3],
-            [1,3],
-            "Longo, ambíguo e cheio de decisões encadeadas: território do Fable."
+            [2,3],
+            "Longo, ambíguo e cheio de decisões encadeadas: território do Fable. Comece no Alto, que é o padrão dele."
           ]
         ]
       },
@@ -236,13 +278,18 @@ window.CURSO = {
           "Ele rende mais com intenção e critério do que com um roteiro passo a passo."
         ],
         [
-          "Você assina o Pro e quer usar o {fable}. O que esperar?",
-          ["Pagar com créditos de uso, fora do limite do plano","Usar sem limite, porque já está incluído no plano","Não há como: o Fable exige um plano de empresa"],
-          "No Max e no Ultra ele vem incluído, até metade do limite semanal."
+          "Você precisa calcular a rescisão de quem pediu demissão. Por qual combinação começa?",
+          ["Opus, esforço Alto","Haiku, esforço Máximo","Sonnet, esforço Baixo"],
+          "A conta é curta, mas a regra é de lei, e errar custa caro: Opus, um nível acima do padrão. No Máximo, o Haiku trabalharia mais, sem saber mais."
         ]
       ],
-      "pratica": "Escolha duas tarefas que você fez este mês, uma curta e uma longa. Rode as duas no Opus e no Sonnet com o mesmo pedido, em conversas novas. Conte quantas correções cada um exigiu. Esse número, e não a fama do modelo, decide qual usar.",
+      "pratica": "Escolha duas tarefas que você fez este mês, uma curta e uma longa. Rode cada uma na combinação que a ferramenta indicou. Depois, em conversas novas, repita um degrau abaixo: um nível de esforço ou um modelo a menos. Conte quantas correções cada resposta exigiu. Esse número, e não a fama do modelo, decide qual usar. Anote na tabela de bolso.",
       "fonte": [
+        ["Modelo, esforço e pensamento, na central de ajuda, em português","https://support.claude.com/pt/articles/8664678-which-claude-model-should-i-use"],
+        ["Escolher um modelo, na documentação","https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"],
+        ["Os cinco níveis de esforço, na documentação","https://platform.claude.com/docs/en/build-with-claude/effort"],
+        ["Faltou esforço ou faltou conhecimento?","https://claude.com/blog/claude-model-and-effort-level-in-claude-code"],
+        ["Custo por tarefa pronta, na documentação","https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"],
         ["Escolher o modelo para o trabalho","https://academy.claude.com/tutorials/choosing-a-claude-model-for-work"],
         ["Escolher o nível de esforço no Claude Code","https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code"],
         ["Página do Claude Opus","https://www.anthropic.com/claude/opus"],
@@ -439,7 +486,7 @@ window.CURSO = {
         ["Instruções curtas e concretas","Diga quem é o público, o tom e o que nunca fazer. Revise quando se pegar corrigindo a mesma coisa duas vezes."],
         [
           "Os limites da memória",
-          "A memória geral fica fora dos projetos: cada projeto pode construir a própria. Conversas no modo incógnito não usam nem alimentam memória."
+          "Cada projeto tem a própria memória e também usa a da conta, mas não lê a de outro projeto. Quer separar? Na página do projeto, em Memória, desligue “Usar memória da conta”. Conversas no modo incógnito não usam nem alimentam a memória."
         ]
       ],
       "lab": {

@@ -1,4 +1,4 @@
-// AULA "UMA PARTE POR VEZ" e os 2 documentos de dicas (C.docsExtras). As dicas da aula "Boas práticas" ficam em bonus.js.
+// AULA "UMA PARTE POR VEZ", os 2 documentos de dicas e a tabela de bolso de modelo e esforço (C.docsExtras). As dicas da aula "Boas práticas" ficam em bonus.js.
 // Conferido em 25/12/2026 em platform.claude.com, code.claude.com, support.claude.com e claude.com/resources.
 // O simulador "pedaco" fica em extras.js. Empresas, pessoas e números são inventados.
 // Carregue antes de bonus.js. Mantenha o "id" da aula e a primeira opção de cada pergunta como a correta.
@@ -101,4 +101,23 @@ C.docsExtras=Object.assign(C.docsExtras||{},{
 ["h","O que nenhuma frase resolve"],
 ["l",["Dado que não pode sair: não envie.","Ação que não pode acontecer: tire a permissão. Um pedido pode falhar.","Decisão sem volta: outra pessoa aprova antes.","Erro: as frases diminuem, e não acabam com ele. Confira o que importa."]]]}
 });
+
+// ---------- tabela de bolso da aula "Modelos e esforço": sai inteira de regras.js e fatos.js, e muda junto com a ferramenta
+const R=window.REGRAS,NM=R.MOT.map(m=>m.nome),NV=R.NIV.map(n=>n[0]),L=R.linhas(),AR=Object.entries(R.AREAS),h=(i,t)=>['h',`${i}. ${t}`];
+C.docsExtras['modelo-esforco']={t:"Tabela de bolso: modelo e esforço",tipo:"documento",arq:"modelo-e-esforco.docx",aula:"modelos",r:`${L.length} tarefas com a combinação indicada, o mapa dos ${NM.length} modelos com os ${NV.length} níveis e um espaço para as suas.`,b:[
+["p","Use como ponto de partida. Rode a tarefa, confira o resultado e ajuste uma coisa por vez. A indicação resume as orientações oficiais. Quem decide é o teste com o seu trabalho."],
+h(1,"Quatro perguntas que decidem"),
+["t",["Pergunta","Pede o mais leve","No meio","Pede mais"],R.DECIDE],
+h(2,"O mapa"),
+["p","“Comece aqui” é o ponto de partida de cada modelo. “Teste antes” só vale depois que você comparou o resultado."],
+["t",["Esforço",...NM],R.mapa().map(l=>[`${l.n} (${l.api})`,...l.c.map(c=>`${R.CASA[c.k]}. ${c.tx}`)])],
+...AR.flatMap(([k,n],i)=>[h(i+3,n),["t",["Tarefa","Modelo","Esforço","Exemplo"],L.filter(x=>x.t.ar===k).map(({t,d})=>[t.n,R.nome(d.m),NV[d.e],t.ex])]]),
+h(AR.length+3,"Não ficou bom? Mude uma coisa só"),
+["t",["O que aconteceu","O que mudar","Faça assim"],R.SINT.map(x=>[x[1],'O '+x[3],x[4]])],
+h(AR.length+4,"Onde trocar"),
+["t",["Onde","Como"],[["No site e no aplicativo","Toque no nome do modelo, ao lado do botão de enviar. Em “Esforço”, escolha o nível"],["No Claude Code",`/model e o nome do modelo. /effort e o nível: ${R.lista(R.NIV.map(n=>n[1])).replace(/ e (?=\w+$)/,' ou ')}`],["Na API","O nome do modelo em “model”. O nível em “effort”, dentro de “output_config”"]]],
+h(AR.length+5,"As minhas combinações"),
+["p","Anote só o que você testou. Em um mês, esta parte vale mais que o resto da tabela. As duas primeiras linhas são exemplos inventados."],
+["t",["Tarefa","Modelo","Esforço","Testei em","Correções que precisei fazer"],[["Ata da reunião de segunda","Sonnet","Médio","5 de janeiro","Uma: faltou um responsável"],["Conferência do extrato","Sonnet","Alto","7 de janeiro","Nenhuma"],["","","","",""],["","","","",""],["","","","",""]]],
+["m","Pedido para comparar duas respostas","Vou colar duas respostas para o mesmo pedido, A e B, e não sei dizer qual é a melhor.\nO pedido foi: [cole].\nPara mim, importa: [o que a resposta precisa ter].\nMostre em uma tabela onde cada uma acertou e onde errou, com o trecho. No fim, diga qual eu deveria usar e o que faltou nas duas.\n\nA: [cole]\n\nB: [cole]"]]};
 }
