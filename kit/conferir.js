@@ -77,7 +77,12 @@ for(const f of['index.html','README.md','acesso/LEIA.md','acesso/CLOUDFLARE.md',
 if(b.tem('README.md')){if(!b.le('README.md').includes(MARCA.site))fx.push('README.md: falta o endereço do site');if(!b.le('index.html').includes(`property="og:image" content="${MARCA.site}previa.png"`))fx.push('index.html: a prévia do link não aponta para '+MARCA.site+'previa.png')}
 if(!b.le('index.html').includes('rel="artifact-thumbnail" href="previa.png"'))fx.push('index.html: falta a linha da imagem de prévia, artifact-thumbnail');
 for(const f of['LICENSE','README.md'])if(b.tem(f)&&!b.le(f).includes(MARCA.direitos))fx.push(`${f}: falta a linha “${MARCA.direitos}”`);
-erro('Textos fixos',fx,['Nome e números também ficam escritos no começo do index.html, no README.md e nos avisos']);ok('Nome, autoria, números e prévia do link certos no index.html e nos textos do repositório',fx);
+// o serviço da planilha manda convites com o endereço do site, e o painel aponta para um título do guia
+if(b.tem('acesso/Codigo.gs')){const g=b.le('acesso/Codigo.gs'),guia=b.le('acesso/LEIA.md'),v=/const VERSAO = (\d+)/.exec(g)?.[1];
+  for(const[k,x]of[['SITE',MARCA.site],['CURSO',MARCA.curso]]){const m=new RegExp(`const ${k} = '([^']*)'`).exec(g);if(m?.[1]!==x)fx.push(`acesso/Codigo.gs: ${k} diz “${m?m[1]:'nada'}”, e em marca.js é “${x}”`)}
+  if(!guia.includes(`Versão ${v}.`))fx.push(`acesso/LEIA.md: falta dizer que o endereço responde “Versão ${v}.”`);
+  const t=[...guia.matchAll(/^#+ (.+)$/gm)].map(m=>m[1].toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').replace(/ /g,'-'));for(const m of b.le('acesso.js').matchAll(/GUIA\+'#([\w-]+)'/g))if(!t.includes(m[1]))fx.push(`acesso/LEIA.md: falta o título que o painel abre, #${m[1]}`)}
+erro('Textos fixos',fx,['Nome e números também ficam escritos no começo do index.html, no README.md e nos avisos']);ok('Nome, autoria, números, prévia do link e endereço dos convites certos nos textos fixos',fx);
 // 8. aula "Modelos e esforço": sempre com todos os modelos e todos os níveis de fatos.js, e as regras das ferramentas em dia
 const me=[],am=C.aulas.find(a=>a.id==='modelos'),NM=FATOS.motores.map(m=>m.nome),NV=FATOS.niveis.map(n=>n[0]),falta=(onde,l)=>l.forEach(x=>me.push(`${onde}: falta ${x}`)),fora=(t,l)=>l.filter(x=>!inteira(lit(x)).test(t));
 // modelo novo: primeiro diz o que falta cadastrar

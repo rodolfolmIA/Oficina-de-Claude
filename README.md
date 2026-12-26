@@ -23,15 +23,16 @@ Aprenda a usar o Claude na prática, do primeiro pedido aos projetos da empresa.
 - **Projeto final** avaliado por régua e certificado de curso livre
 - **37 arquivos para adaptar:** planilhas de Excel com fórmulas, documentos de Word, modelos e códigos
 - **Preços e limites** em uma página só, com data e fonte
+- **Convites com aprovação:** quem administra convida por nome e e-mail, cada aluno pode enviar 2 convites por mês, e a entrada só vale depois da aprovação
 - **Barra de progresso** em cada aula e a tela “Meu progresso”, com a opção de marcar a aula como assistida ou não assistida
 
 ## Como abrir
 
-**No navegador:** pelo link do alto desta página. O site pede o e-mail do convite: só entra quem está na lista de quem administra o curso.
+**No navegador:** pelo link do alto desta página. O site pede o e-mail do convite: só entra quem foi aprovado por quem administra o curso.
 
 **No computador:** baixe o repositório em **Code, Download ZIP**, descompacte e abra o `index.html`. Não precisa instalar nada. A internet é usada para conferir o e-mail, para as fontes e para gerar os arquivos de Excel e Word.
 
-**Progresso:** etapas, aulas marcadas e notas ficam no navegador e em uma planilha de quem administra o curso. O texto dos exercícios continua só no navegador. O guia da [entrada por e-mail cadastrado](acesso/LEIA.md) explica como funciona.
+**Progresso:** etapas, aulas marcadas e notas ficam no navegador e em uma planilha de quem administra o curso. O texto dos exercícios continua só no navegador. O guia da [entrada por e-mail e dos convites](acesso/LEIA.md) explica como funciona.
 
 **Curso fechado:** este repositório e o site são públicos. Para só a sua turma entrar, siga o guia da [entrada protegida com o Cloudflare](acesso/CLOUDFLARE.md).
 
@@ -64,7 +65,9 @@ O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **A
 | `extras.js` | leitor de documentos, exercícios e simuladores |
 | `paginas.js` | Preços e limites, projeto final, certificado, privacidade e sobre |
 | `trilha.js` | barra de progresso, trilhas e “Meu progresso” |
-| `acesso.js`, `config.js`, `acesso/` | entrada por e-mail, painel do administrador e guias |
+| `acesso.js`, `config.js` | entrada por e-mail e painel do administrador |
+| `convites.js` | convites: enviar, aceitar, aprovar e acompanhar |
+| `acesso/` | o código da planilha do Google e os guias |
 | `videos.js`, `v/` | falas, tempos, capas e vídeos |
 | `previa.png` | imagem que aparece quando alguém recebe o link |
 | `kit/` | roteiros, conferidor e programas para refazer os vídeos, as planilhas e a imagem do link |
@@ -76,7 +79,7 @@ O GitHub roda o mesmo conferidor a cada mudança. O resultado aparece na aba **A
 - As pessoas, as empresas e os números dos casos são inventados. A narração usa voz sintética.
 - Preços, planos e regras mudam. O conteúdo foi conferido em 25/12/2026.
 - O certificado é de curso livre. O curso não promete emprego, renda nem certificação oficial, e não substitui orientação contábil, fiscal, jurídica ou de segurança da informação.
-- O código do Google que aparece na aula foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar. O código da entrada por e-mail já roda no site.
+- O código do Google que aparece na aula foi testado só em simulação, e a fórmula do Power Apps não foi executada. A receita do GitHub Actions teve só a sintaxe conferida. Teste com dados fictícios antes de usar. O código da entrada por e-mail já roda no site, e o dos convites foi testado em simulação.
 
 ## Direitos e créditos
 

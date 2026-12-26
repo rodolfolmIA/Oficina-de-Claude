@@ -75,7 +75,7 @@ A porta nova não adianta se as cópias antigas continuarem abertas.
 
 1. **GitHub.** No repositório, abra **Settings, General**, vá até **Danger Zone** e troque a visibilidade para **Private**. No plano gratuito, isso também tira do ar o site antigo, do GitHub Pages. O Cloudflare continua funcionando, porque aceita repositório privado. Cópias públicas (forks) que outras pessoas fizeram continuam públicas.
 2. **Página no Claude.** Abra o curso no Claude, clique em compartilhar e deixe só para você.
-3. **Endereço.** Em `marca.js`, troque `site` pelo endereço novo. Faça o mesmo no `README.md` e no [guia da entrada por e-mail](LEIA.md). Dentro de `kit/`, rode `node conferir.js` para ver se sobrou algum.
+3. **Endereço.** Em `marca.js`, troque `site` pelo endereço novo. Faça o mesmo no `README.md`, no [guia da entrada por e-mail](LEIA.md) e na linha `SITE` de `acesso/Codigo.gs`, que os convites usam. Dentro de `kit/`, rode `node conferir.js` para ver se sobrou algum. Se você usa a planilha, [troque o código dela](LEIA.md#atualizar-a-planilha) também.
 4. **Privacidade.** O Cloudflare registra quem entrou e quando. Conte isso à turma e acrescente na página “Privacidade”, em `paginas.js`.
 
 O que já foi baixado ou copiado enquanto o curso estava aberto não volta.
@@ -83,6 +83,8 @@ O que já foi baixado ou copiado enquanto o curso estava aberto não volta.
 ## 7. Acompanhe a turma
 
 O Cloudflare cuida da porta, mas não sabe quem estudou o quê. Para ver o progresso de cada pessoa, ligue também a [entrada por e-mail](LEIA.md), que grava em uma planilha sua. A pessoa informa o e-mail duas vezes no primeiro dia: uma na porta e outra no curso.
+
+**Convites.** O convite por e-mail abre uma página do curso, e a porta do Cloudflare vem antes dela. Acrescente o e-mail da pessoa na política **Turma** antes de convidar. E desligue os convites dos alunos no painel do curso, em **Configurações**, com 0: quem eles convidassem ficaria parado na porta.
 
 ## No dia a dia
 
